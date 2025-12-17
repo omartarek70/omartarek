@@ -1,0 +1,19 @@
+<div class="login-wrapper">
+    <div class="login-page">
+        <h2>Login</h2>
+
+        <form [formGroup]="loginform" (ngSubmit)="submitData()">
+            <div class="input-group">
+                <input type="text" placeholder="Username" name="username" formControlName="username" required>
+            </div>
+            <div class="input-group">
+                <input type="password" placeholder="Password" name="password" formControlName="password" required>
+            </div>
+
+            <button type="submit" >Login</button>
+    
+            <button type="button" (click)="goRegister()">Register</button>
+
+        </form>
+    </div>
+</div>

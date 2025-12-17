@@ -1,0 +1,77 @@
+import { Component } from '@angular/core';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router, RouterModule } from '@angular/router';
+import { DataSevice } from '../data-sevice';
+import { CommonModule } from '@angular/common';
+
+@Component({
+  selector: 'app-register',
+  standalone: true,
+  imports: [ReactiveFormsModule, CommonModule,RouterModule],
+  templateUrl: './register.html',
+  styleUrls: ['./register.css'],
+})
+export class Register {
+
+  registerForm = new FormGroup({
+    firstName: new FormControl('', [Validators.required, Validators.minLength(2)]),
+    lastName: new FormControl('', [Validators.required, Validators.minLength(2)]),
+    email: new FormControl('', [Validators.required, Validators.email]),
+    username: new FormControl('', [Validators.required, Validators.minLength(3)]),
+    password: new FormControl('', [Validators.required, Validators.minLength(6)]),
+    confirmPassword: new FormControl('', [Validators.required]),
+  });
+
+  isSubmitting = false;
+  serverError: string | null = null;
+
+  constructor(private _DataSevice: DataSevice, private _Router: Router) {}
+
+  markAllTouched() {
+    Object.keys(this.registerForm.controls).forEach(key => {
+      this.registerForm.get(key)?.markAsTouched();
+    });
+  }
+
+  submitData() {
+    this.serverError = null;
+    if (this.registerForm.invalid) {
+      this.markAllTouched();
+      return;
+    }
+
+    const pwd = this.registerForm.get('password')?.value;
+    const cpwd = this.registerForm.get('confirmPassword')?.value;
+    if (pwd !== cpwd) {
+      this.registerForm.get('confirmPassword')?.setErrors({ mismatch: true });
+      return;
+    }
+
+    const payload = {
+      firstName: this.registerForm.get('firstName')?.value,
+      lastName: this.registerForm.get('lastName')?.value,
+      email: this.registerForm.get('email')?.value,
+      username: this.registerForm.get('username')?.value,
+      password: pwd
+    };
+
+    this.isSubmitting = true;
+    this._DataSevice.userRegister(payload).subscribe({
+      next: (res: any) => {
+        this.isSubmitting = false;
+        alert('Registration successful! Please login.');
+        this._Router.navigate(['/login']);
+      },
+      error: (err: any) => {
+        this.isSubmitting = false;
+        this.serverError = 'Registration failed. Please try again.';
+        console.error('register error', err);
+      }
+    });
+  }
+
+  clearForm() {
+    this.registerForm.reset();
+    this.serverError = null;
+  }
+}

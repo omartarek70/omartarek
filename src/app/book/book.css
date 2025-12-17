@@ -1,0 +1,107 @@
+.bookingg {
+    width: 100%;
+    min-height: 100vh; 
+    background-image: url(../../assets/images/omar\ tarek77.jpg);
+    background-size: cover;   
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 50px 0;
+}
+
+.text h2 {
+    font-size: 50px;
+    font-weight: bold;
+    color: white;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.text h2:hover {
+    color: darkblue;
+    transform: scale(1);
+    transition: all 0.3s ease;
+}
+
+.text p {
+    text-align: center;
+    font-size: 30px;
+    font-weight: lighter;
+    color: white;
+}
+
+.text p:hover { 
+    color: black;
+    transform: scale(1);
+    transition: all 0.3s ease;
+}
+
+.cardess {
+    width: 100%;
+    margin: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+
+.card {
+    width: 18rem;
+    margin-top: 50px;
+    background-color: rgba(255,255,255,0.95);
+    border-radius: 12px;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(50px);
+    animation: fadeUp 0.8s forwards ease-out;
+}
+
+
+.card:nth-child(1) { animation-delay: 0.2s; }
+.card:nth-child(2) { animation-delay: 0.5s; }
+.card:nth-child(3) { animation-delay: 0.8s; }
+
+
+.card:hover {
+    transform: scale(1.05);
+    transition: all 0.3s ease;
+}
+
+
+.video-container video {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+
+
+
+
+
+
+
+.booking-page .navbar {
+    background-color: transparent !important; 
+    z-index: 1; 
+    position: relative; 
+}
+
+
+.booking-page .navbar .nav-link,
+.booking-page .navbar .navbar-brand {
+    color: white;
+    position: relative;
+    z-index: 2;
+}
+
+@keyframes fadeUp {
+    0% {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

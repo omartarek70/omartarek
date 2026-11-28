@@ -1,124 +1,169 @@
-.landing {
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 48px 20px 64px;
-}
-
-.hero {
-  text-align: center;
-  margin-bottom: 32px;
-}
-
-.brand {
-  color: var(--accent);
-  font-weight: 700;
-  font-size: 1.05rem;
-}
-
-.hero h1 {
-  margin-top: 14px;
-  font-size: 2rem;
-  font-weight: 800;
-  color: var(--text);
-}
-
-.hero .lead {
-  color: var(--muted);
-  font-size: 1.15rem;
-  margin-top: 4px;
-}
-
-.choices {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.choice-card {
+:host {
   display: block;
-  text-align: center;
-  padding: 32px 24px;
-  text-decoration: none;
-  color: inherit;
+  width: 100%;
+  height: 100%;
+  font-family: 'Poppins', sans-serif;
 }
 
-a.choice-card:hover {
-  color: inherit;
-  border-color: var(--accent);
-  box-shadow: 0 8px 24px rgba(19, 54, 123, 0.12);
-}
-
-.icon-wrap {
-  width: 72px;
-  height: 72px;
-  border-radius: 20px;
-  display: inline-flex;
-  align-items: center;
+/* ===== BACKGROUND ANIMATION (same as original Register) ===== */
+.choice-wrapper {
+  display: flex;
   justify-content: center;
-  font-size: 1.8rem;
-  margin-bottom: 14px;
-  background: rgba(19, 54, 123, 0.08);
-  color: var(--accent);
+  align-items: center;
+  min-height: 100vh;
+  width: 100%;
+  padding: 30px 16px;
+  background: linear-gradient(-45deg, #0b0f3f, #1c2566, #4c2b9f, #8d34ce);
+  background-size: 400% 400%;
+  animation: gradientMove 12s ease infinite;
+}
+
+/* ===== GLASS CARD (same as original Register) ===== */
+.choice-card {
+  width: 500px;
+  max-width: 100%;
+  padding: 40px 30px;
+  text-align: center;
+  background: rgba(255,255,255,0.05);
+  border-radius: 20px;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  animation: popIn 0.8s cubic-bezier(.26,.53,.74,1.48);
 }
 
 .choice-card h2 {
-  font-size: 1.5rem;
-  font-weight: 800;
-  margin-bottom: 2px;
+  color: #fff;
+  margin-bottom: 4px;
+  font-size: 28px;
+  letter-spacing: 2px;
+  font-weight: 600;
 }
 
-.choice-card .ar {
-  color: var(--accent);
-  font-size: 1.15rem;
-  font-weight: 700;
+.ar-title {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 500;
+  margin-bottom: 28px;
+}
+
+/* ===== ROLE BUTTONS (same rounded gradient style as original Register button) ===== */
+.role-btn {
+  display: block;
+  width: 100%;
+  padding: 16px 0;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #fff, #ccc, #ffdede);
+  font-size: 17px;
+  font-weight: bold;
+  color: #4c2b9f;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.role-btn i {
+  margin-right: 8px;
+}
+
+.role-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(255,255,255,0.3);
+  color: #4c2b9f;
+}
+
+.student-block {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+.role-label {
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
   margin-bottom: 14px;
 }
 
-.choice-hint {
-  display: block;
-  color: var(--muted);
-  font-size: 0.92rem;
+.role-label i {
+  margin-right: 6px;
 }
 
-.choice-card .form-label {
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 8px;
-}
-
-.choice-card .form-control {
+/* ===== INPUT (same as original Register inputs) ===== */
+.input-group input {
+  width: 100%;
+  padding: 12px 15px;
+  border: none;
+  border-radius: 12px;
+  outline: none;
+  font-size: 15px;
+  color: #fff;
+  background: rgba(255,255,255,0.12);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
   text-align: center;
-  padding: 12px;
-  font-size: 1rem;
+}
+
+.input-group input::placeholder {
+  color: rgba(255,255,255,0.75);
+}
+
+.input-group input:focus {
+  background: rgba(255,255,255,0.2);
+  box-shadow: 0 0 6px rgba(255,255,255,0.2);
+}
+
+.server-error {
+  color: #ffdede;
+  font-size: 13px;
+  text-align: center;
+  margin-top: 10px;
 }
 
 .join-btn {
   width: 100%;
-  padding: 13px;
-  font-size: 1.05rem;
+  padding: 14px 0;
+  margin-top: 15px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #fff, #ccc, #ffdede);
+  font-size: 16px;
+  font-weight: bold;
+  color: #4c2b9f;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Poppins', sans-serif;
 }
 
-@media (max-width: 480px) {
-  .landing { padding: 36px 16px 48px; }
-  .hero h1 { font-size: 1.7rem; }
+.join-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(255,255,255,0.3);
+}
+
+.join-btn:disabled {
+  opacity: 0.7;
+  cursor: default;
+  transform: none;
 }
 
 .login-row {
-  text-align: center;
-  margin-top: 28px;
-  color: var(--muted);
-  font-size: 0.98rem;
+  margin-top: 26px;
+  color: rgba(255,255,255,0.8);
+  font-size: 14px;
 }
 
 .login-row a {
-  display: block;
-  margin-top: 6px;
-  color: var(--accent);
-  font-weight: 700;
-  font-size: 1.08rem;
-  text-decoration: none;
+  color: #fff;
+  font-weight: 600;
 }
 
-.login-row a:hover {
-  text-decoration: underline;
+/* ===== ANIMATIONS (same as original) ===== */
+@keyframes gradientMove {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+@keyframes popIn {
+  0% {opacity: 0; transform: scale(0.7);}
+  100% {opacity: 1; transform: scale(1);}
 }

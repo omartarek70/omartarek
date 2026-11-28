@@ -1,35 +1,30 @@
-<div class="landing">
-  <section class="hero">
-    <span class="brand"><i class="fas fa-atom"></i> PhysicsHub</span>
-    <h1>Who are you?</h1>
-    <p class="lead" dir="rtl" lang="ar">انت مين؟</p>
-  </section>
+<div class="choice-wrapper">
+  <div class="choice-card">
+    <h2>Who are you?</h2>
+    <p class="ar-title" dir="rtl" lang="ar">انت مين؟</p>
 
-  <section class="choices">
-    <a routerLink="/get-started" class="choice-card card-panel teacher-card">
-      <div class="icon-wrap teacher"><i class="fas fa-chalkboard-teacher"></i></div>
-      <h2>I'm a Teacher</h2>
-      <p class="ar" dir="rtl" lang="ar">أنا مدرس</p>
-      <span class="choice-hint">Create your own platform <span dir="rtl" lang="ar">· اعمل منصتك الخاصة</span></span>
+    <a routerLink="/get-started" class="role-btn">
+      <i class="fas fa-chalkboard-teacher"></i>
+      I'm a Teacher <span dir="rtl" lang="ar">· أنا مدرس</span>
     </a>
 
-    <div class="choice-card card-panel">
-      <div class="icon-wrap student"><i class="fas fa-user-graduate"></i></div>
-      <h2>I'm a Student</h2>
-      <p class="ar" dir="rtl" lang="ar">أنا طالب</p>
-
-      <label class="form-label" for="slug">Teacher's code <span dir="rtl" lang="ar">· كود المدرس</span></label>
-      <input id="slug" type="text" class="form-control" placeholder="e.g. mr-omar-physics"
-             [formControl]="slugControl" (keydown.enter)="continueAsStudent()">
-      <div class="alert-soft mt-2" *ngIf="slugError">{{ slugError }}</div>
-      <button class="btn-accent mt-3 join-btn" (click)="continueAsStudent()" [disabled]="checking">
+    <div class="student-block">
+      <p class="role-label">
+        <i class="fas fa-user-graduate"></i>
+        I'm a Student <span dir="rtl" lang="ar">· أنا طالب</span>
+      </p>
+      <div class="input-group">
+        <input id="slug" type="text" placeholder="Teacher's code · كود المدرس"
+               [formControl]="slugControl" (keydown.enter)="continueAsStudent()">
+      </div>
+      <div class="server-error" *ngIf="slugError">{{ slugError }}</div>
+      <button type="button" class="join-btn" (click)="continueAsStudent()" [disabled]="checking">
         {{ checking ? 'Checking...' : 'Join' }} <span dir="rtl" lang="ar" *ngIf="!checking">· دخول</span>
       </button>
     </div>
-  </section>
 
-  <p class="login-row">
-    Already have an account? <span dir="rtl" lang="ar">عندك حساب؟</span>
-    <a routerLink="/login">Log in <span dir="rtl" lang="ar">· تسجيل الدخول</span></a>
-  </p>
+    <p class="login-row">
+      Already have an account? <a routerLink="/login">Log in</a> <span dir="rtl" lang="ar">· تسجيل الدخول</span>
+    </p>
+  </div>
 </div>

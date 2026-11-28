@@ -22,3 +22,67 @@ body {
     color: var(--text);
     font-family: 'Roboto', system-ui, 'Segoe UI', Arial, sans-serif;
 }
+
+/* Shared classes for the new pages, in the original design language */
+.btn-accent {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff !important;
+    border: none;
+    border-radius: 50rem;
+    padding: 10px 26px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+.btn-accent:hover { background: var(--accent-2); }
+.btn-accent:disabled { opacity: 0.65; cursor: default; }
+
+.btn-ghost {
+    display: inline-block;
+    background: transparent;
+    color: var(--accent) !important;
+    border: 1px solid var(--accent);
+    border-radius: 50rem;
+    padding: 8px 20px;
+    font-size: 0.9rem;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.btn-ghost:hover { background: var(--accent); color: #fff !important; }
+.btn-ghost.btn-sm { padding: 4px 14px; font-size: 0.8rem; }
+.btn-ghost.danger { color: var(--danger) !important; border-color: var(--danger); }
+.btn-ghost.danger:hover { background: var(--danger); color: #fff !important; }
+
+.card-panel {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 18px rgba(19, 54, 123, 0.07);
+}
+
+.page { max-width: 1100px; margin: 0 auto; padding: 34px 20px 60px; }
+.page-title { color: var(--accent); font-weight: 700; margin-bottom: 6px; }
+.page-sub { color: var(--muted); margin-bottom: 26px; }
+
+.form-label { font-weight: 500; color: var(--text); margin-bottom: 4px; }
+
+.alert-soft {
+    background: #fdecec;
+    border: 1px solid #f5c2c7;
+    color: var(--danger);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.88rem;
+}
+
+.hero h1 {
+    background: none !important;
+    -webkit-background-clip: unset !important;
+    background-clip: unset !important;
+    color: var(--accent) !important;
+}

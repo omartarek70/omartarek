@@ -1,0 +1,62 @@
+<div class="page">
+  <h1 class="page-title">Lessons</h1>
+  <p class="page-sub">Add video lessons, questions, notes and exams. Students see them on their year page.</p>
+
+  <div class="lessons-layout">
+    <form class="card-panel add-form" [formGroup]="form" (ngSubmit)="submit()">
+      <h2>Add content</h2>
+
+      <label class="form-label" for="grade">Year</label>
+      <select id="grade" class="form-select" formControlName="grade">
+        <option value="first">First Secondary</option>
+        <option value="second">Second Secondary</option>
+        <option value="third">Third Secondary</option>
+      </select>
+
+      <label class="form-label mt-3" for="kind">Type</label>
+      <select id="kind" class="form-select" formControlName="kind">
+        <option value="video">Video lesson</option>
+        <option value="questions">Questions</option>
+        <option value="notes">Notes</option>
+        <option value="exams">Exam</option>
+      </select>
+
+      <label class="form-label mt-3" for="title">Title</label>
+      <input id="title" class="form-control" formControlName="title" placeholder="e.g. Unit 1 - Physical Quantities"
+             [class.is-invalid]="form.get('title')?.touched && form.get('title')?.invalid">
+
+      <label class="form-label mt-3" for="description">Description (optional)</label>
+      <textarea id="description" class="form-control" rows="2" formControlName="description"
+                placeholder="What does this cover?"></textarea>
+
+      <label class="form-label mt-3" for="url">Link (optional)</label>
+      <input id="url" class="form-control" formControlName="url" placeholder="https://... (video, PDF, form)">
+
+      <div class="alert-soft mt-3" *ngIf="serverError">{{ serverError }}</div>
+
+      <button class="btn-accent mt-4 w-100" type="submit" [disabled]="submitting">
+        {{ submitting ? 'Adding...' : 'Add' }}
+      </button>
+    </form>
+
+    <div class="lessons-list">
+      <div class="empty-state" *ngIf="loading"><i class="fas fa-circle-notch fa-spin"></i> Loading...</div>
+
+      <div class="empty-state card-panel" *ngIf="!loading && lessons.length === 0">
+        <i class="fas fa-book-open"></i>
+        <h3>No content yet</h3>
+        <p>Add your first lesson, questions, notes or exam from the form.</p>
+      </div>
+
+      <div class="lesson-row card-panel" *ngFor="let l of lessons; trackBy: trackById">
+        <span class="lesson-kind"><i class="fas {{ kindMeta[l.kind]?.icon }}"></i></span>
+        <div class="lesson-info">
+          <strong>{{ l.title }}</strong>
+          <small>{{ gradeLabel(l.grade) }} · {{ kindMeta[l.kind]?.label }} · {{ l.created_at | date: 'mediumDate' }}</small>
+        </div>
+        <a *ngIf="l.url" [href]="l.url" target="_blank" rel="noopener" class="btn-ghost btn-sm">Open</a>
+        <button class="btn-ghost btn-sm danger" (click)="remove(l)"><i class="fas fa-trash"></i></button>
+      </div>
+    </div>
+  </div>
+</div>

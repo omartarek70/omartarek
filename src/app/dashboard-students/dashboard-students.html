@@ -1,0 +1,30 @@
+<div class="page">
+  <h1 class="page-title">Students</h1>
+  <p class="page-sub">Everyone who joined your platform.</p>
+
+  <div class="empty-state" *ngIf="loading"><i class="fas fa-circle-notch fa-spin"></i> Loading...</div>
+
+  <div class="card-panel table-wrap" *ngIf="!loading && students.length > 0">
+    <table class="table-dark-soft">
+      <thead>
+        <tr><th>#</th><th>Name</th><th>Username</th><th>Email</th><th>Bookings</th><th>Joined</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let s of students; let i = index; trackBy: trackById">
+          <td>{{ i + 1 }}</td>
+          <td>{{ s.name }}</td>
+          <td>{{ s.username }}</td>
+          <td>{{ s.email }}</td>
+          <td>{{ s.bookings }}</td>
+          <td>{{ s.created_at | date: 'mediumDate' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="empty-state card-panel" *ngIf="!loading && students.length === 0">
+    <i class="fas fa-user-graduate"></i>
+    <h3>No students yet</h3>
+    <p>Share your page link with your students so they can join.</p>
+  </div>
+</div>

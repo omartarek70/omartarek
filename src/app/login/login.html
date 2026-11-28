@@ -1,19 +1,26 @@
-<div class="login-wrapper">
-    <div class="login-page">
-        <h2>Login</h2>
+<div class="auth-screen">
+  <div class="auth-card card-panel">
+    <a [routerLink]="['/t', slug]" class="back-link"><i class="fas fa-arrow-left"></i> {{ tenantName || 'Back' }}</a>
+    <div class="auth-icon"><i class="fas fa-right-to-bracket"></i></div>
+    <h1>Welcome back</h1>
+    <p class="auth-sub">Log in to <strong>{{ tenantName || slug }}</strong></p>
 
-        <form [formGroup]="loginform" (ngSubmit)="submitData()">
-            <div class="input-group">
-                <input type="text" placeholder="Username" name="username" formControlName="username" required>
-            </div>
-            <div class="input-group">
-                <input type="password" placeholder="Password" name="password" formControlName="password" required>
-            </div>
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <label class="form-label" for="identifier">Username or email</label>
+      <input id="identifier" class="form-control" formControlName="identifier"
+             placeholder="e.g. ahmed12" autocomplete="username">
 
-            <button type="submit" >Login</button>
-    
-            <button type="button" (click)="goRegister()">Register</button>
+      <label class="form-label mt-3" for="password">Password</label>
+      <input id="password" type="password" class="form-control" formControlName="password"
+             placeholder="Your password" autocomplete="current-password">
 
-        </form>
-    </div>
+      <div class="alert-soft mt-3" *ngIf="serverError">{{ serverError }}</div>
+
+      <button class="btn-accent w-100 mt-4" type="submit" [disabled]="submitting">
+        {{ submitting ? 'Logging in...' : 'Log in' }}
+      </button>
+    </form>
+
+    <p class="auth-alt">New student? <a routerLink="/register">Create an account</a></p>
+  </div>
 </div>

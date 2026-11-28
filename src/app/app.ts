@@ -1,28 +1,26 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet, Router } from '@angular/router';
-import { Nav } from './nav/nav';
-import { Login } from './login/login';
-import { Register } from './register/register';
-// Removed direct imports of route components to avoid NG8113 warnings
-// Route components are loaded via the router; they don't need to be listed
-// in `App`'s `imports` unless directly used in the template.
+import { Component } from '@angular/core';
+import { RouterOutlet, Router, NavigationEnd } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { RevealOnScrollDirective } from './directives/reveal-on-scroll';
+import { filter } from 'rxjs';
+import { Nav } from './nav/nav';
 import { Footer } from './footer/footer';
-
+import { AuthService } from './auth.service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Nav, Login, Register, CommonModule,RevealOnScrollDirective,Footer],
+  imports: [RouterOutlet, Nav, Footer, CommonModule],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrl: './app.css',
 })
 export class App {
-  protected readonly title = signal('my-app');
-  
-  constructor(private router: Router) {}
-  
-  isLoginPage(): boolean {
-    return this.router.url.includes('login') || this.router.url.includes('register') || this.router.url === '/';
+  chromeVisible = false;
+
+  constructor(private router: Router, private auth: AuthService) {
+    this.router.events.pipe(filter((e) => e instanceof NavigationEnd)).subscribe(() => {
+      const url = this.router.url;
+      const isAuthScreen = url === '/' || url.startsWith('/login') || url.startsWith('/register') ||
+        url.startsWith('/get-started') || url.startsWith('/t/');
+      this.chromeVisible = !isAuthScreen && this.auth.isLoggedIn;
+    });
   }
 }

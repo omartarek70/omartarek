@@ -1,0 +1,38 @@
+.msg-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 760px;
+}
+
+.msg-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.msg-email {
+  color: var(--accent-2);
+  font-size: 0.82rem;
+}
+
+.msg-date {
+  color: var(--muted);
+  font-size: 0.78rem;
+  margin-left: auto;
+}
+
+.msg p {
+  color: var(--text);
+  font-size: 0.92rem;
+  line-height: 1.7;
+  margin-bottom: 14px;
+  white-space: pre-wrap;
+}
+
+.msg .btn-sm {
+  font-size: 0.78rem;
+  padding: 5px 14px;
+}

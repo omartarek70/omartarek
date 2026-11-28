@@ -1,57 +1,48 @@
-<div class="login-wrapper">
-  <div class="login-page">
-    <h2>Create Account</h2>
+<div class="auth-screen">
+  <div class="auth-card card-panel">
+    <a [routerLink]="['/t', slug]" class="back-link"><i class="fas fa-arrow-left"></i> {{ tenantName || 'Back' }}</a>
+    <div class="auth-icon"><i class="fas fa-user-graduate"></i></div>
+    <h1>Join {{ tenantName || 'your platform' }}</h1>
+    <p class="auth-sub">Create your student account to start learning.</p>
 
-    <form [formGroup]="registerForm" (ngSubmit)="submitData()">
-      <div class="input-group">
-        <input type="text" formControlName="firstName" placeholder="First name" required />
-        <div class="field-error" *ngIf="registerForm.get('firstName')?.touched && registerForm.get('firstName')?.invalid">
-          <small *ngIf="registerForm.get('firstName')?.errors?.['required']">First name is required.</small>
-          <small *ngIf="registerForm.get('firstName')?.errors?.['minlength']">Minimum 2 characters.</small>
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <label class="form-label" for="name">Full name</label>
+      <input id="name" class="form-control" formControlName="name" placeholder="e.g. Ahmed Mohamed"
+             [class.is-invalid]="form.get('name')?.touched && form.get('name')?.invalid">
+
+      <div class="row g-3 mt-1">
+        <div class="col-md-6">
+          <label class="form-label" for="email">Email</label>
+          <input id="email" type="email" class="form-control" formControlName="email" placeholder="you@example.com"
+                 [class.is-invalid]="form.get('email')?.touched && form.get('email')?.invalid">
         </div>
-      </div>
-      <div class="input-group">
-        <input type="text" formControlName="lastName" placeholder="Last name" required />
-        <div class="field-error" *ngIf="registerForm.get('lastName')?.touched && registerForm.get('lastName')?.invalid">
-          <small *ngIf="registerForm.get('lastName')?.errors?.['required']">Last name is required.</small>
-          <small *ngIf="registerForm.get('lastName')?.errors?.['minlength']">Minimum 2 characters.</small>
-        </div>
-      </div>
-      <div class="input-group">
-        <input type="email" formControlName="email" placeholder="Email" required />
-        <div class="field-error" *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.invalid">
-          <small *ngIf="registerForm.get('email')?.errors?.['required']">Email is required.</small>
-          <small *ngIf="registerForm.get('email')?.errors?.['email']">Enter a valid email.</small>
-        </div>
-      </div>
-      <div class="input-group">
-        <input type="text" formControlName="username" placeholder="Username" required />
-        <div class="field-error" *ngIf="registerForm.get('username')?.touched && registerForm.get('username')?.invalid">
-          <small *ngIf="registerForm.get('username')?.errors?.['required']">Username is required.</small>
-          <small *ngIf="registerForm.get('username')?.errors?.['minlength']">Minimum 3 characters.</small>
-        </div>
-      </div>
-      <div class="input-group">
-        <input type="password" formControlName="password" placeholder="Password" required />
-        <div class="field-error" *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.invalid">
-          <small *ngIf="registerForm.get('password')?.errors?.['required']">Password is required.</small>
-          <small *ngIf="registerForm.get('password')?.errors?.['minlength']">Minimum 6 characters.</small>
-        </div>
-      </div>
-      <div class="input-group">
-        <input type="password" formControlName="confirmPassword" placeholder="Confirm Password" required />
-        <div class="field-error" *ngIf="registerForm.get('confirmPassword')?.touched && registerForm.get('confirmPassword')?.invalid">
-          <small *ngIf="registerForm.get('confirmPassword')?.errors?.['required']">Confirmation is required.</small>
-          <small *ngIf="registerForm.get('confirmPassword')?.errors?.['mismatch']">Passwords do not match.</small>
+        <div class="col-md-6">
+          <label class="form-label" for="username">Username</label>
+          <input id="username" class="form-control" formControlName="username" placeholder="ahmed12"
+                 [class.is-invalid]="form.get('username')?.touched && form.get('username')?.invalid">
         </div>
       </div>
 
-      <button type="submit" [disabled]="isSubmitting">{{ isSubmitting ? 'Registering...' : 'Register' }}</button>
-      <div class="server-error" *ngIf="serverError">{{ serverError }}</div>
+      <div class="row g-3 mt-1">
+        <div class="col-md-6">
+          <label class="form-label" for="password">Password</label>
+          <input id="password" type="password" class="form-control" formControlName="password" placeholder="At least 6 characters">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="confirmPassword">Confirm password</label>
+          <input id="confirmPassword" type="password" class="form-control" formControlName="confirmPassword" placeholder="Repeat it"
+                 [class.is-invalid]="form.get('confirmPassword')?.hasError('mismatch')">
+        </div>
+      </div>
+      <div class="alert-soft mt-2" *ngIf="form.get('confirmPassword')?.hasError('mismatch')">Passwords do not match</div>
+
+      <div class="alert-soft mt-3" *ngIf="serverError">{{ serverError }}</div>
+
+      <button class="btn-accent w-100 mt-4" type="submit" [disabled]="submitting">
+        {{ submitting ? 'Creating account...' : 'Create account' }}
+      </button>
     </form>
 
-    <div style="margin-top:12px">
-      <a      routerLink="login" class="nav-link" style="color:#fff; text-decoration:underline">Have an account? Login</a>
-    </div>
+    <p class="auth-alt">Already registered? <a routerLink="/login">Log in</a></p>
   </div>
 </div>

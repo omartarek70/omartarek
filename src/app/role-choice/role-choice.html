@@ -1,0 +1,48 @@
+<div class="landing">
+  <header class="landing-nav">
+    <span class="brand"><i class="fas fa-atom"></i> PhysicsHub</span>
+  </header>
+
+  <section class="hero">
+    <h1>Physics, taught your way.</h1>
+    <p class="lead">
+      The platform where physics teachers run their own online classrooms and students
+      learn, book courses and follow their progress - for every secondary year.
+    </p>
+  </section>
+
+  <section class="choices">
+    <div class="choice-card card-panel">
+      <div class="icon-wrap teacher"><i class="fas fa-chalkboard-teacher"></i></div>
+      <h2>I'm a Teacher</h2>
+      <p>Create your own branded physics platform with your students, lessons, bookings and messages in one place.</p>
+      <ul>
+        <li><i class="fas fa-check"></i> Your own page and link to share</li>
+        <li><i class="fas fa-check"></i> Lessons, questions, notes and exams</li>
+        <li><i class="fas fa-check"></i> Student bookings and dashboard</li>
+      </ul>
+      <a routerLink="/get-started" class="btn-accent">Create my platform</a>
+      <span class="free-tag">Free plan included</span>
+    </div>
+
+    <div class="choice-card card-panel">
+      <div class="icon-wrap student"><i class="fas fa-user-graduate"></i></div>
+      <h2>I'm a Student</h2>
+      <p>Join your teacher's platform with the link or code they gave you and start learning physics the smart way.</p>
+      <label class="form-label mt-2" for="slug">Teacher's platform link or code</label>
+      <input id="slug" type="text" class="form-control" placeholder="e.g. mr-omar-physics"
+             [formControl]="slugControl" (keydown.enter)="continueAsStudent()">
+      <div class="alert-soft mt-2" *ngIf="slugError">{{ slugError }}</div>
+      <button class="btn-accent mt-3" (click)="continueAsStudent()" [disabled]="checking">
+        {{ checking ? 'Checking...' : 'Go to my platform' }}
+      </button>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="feature"><i class="fas fa-video"></i><h3>Video Lessons</h3><p>Organised by year and unit.</p></div>
+    <div class="feature"><i class="fas fa-circle-question"></i><h3>Questions & Exams</h3><p>Practice that sticks.</p></div>
+    <div class="feature"><i class="fas fa-calendar-check"></i><h3>Easy Booking</h3><p>Students book a course in seconds.</p></div>
+    <div class="feature"><i class="fas fa-chart-line"></i><h3>Progress</h3><p>Teachers follow every student.</p></div>
+  </section>
+</div>

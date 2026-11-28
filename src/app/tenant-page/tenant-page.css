@@ -1,0 +1,131 @@
+.tenant-landing {
+  min-height: 100vh;
+  background:
+    radial-gradient(800px 420px at 80% -10%, rgba(79, 124, 255, 0.18), transparent 60%),
+    radial-gradient(600px 320px at 10% 20%, rgba(34, 211, 238, 0.1), transparent 60%),
+    var(--bg);
+  padding-bottom: 80px;
+}
+
+.t-nav {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.t-brand {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.t-brand i {
+  color: var(--accent-2);
+  margin-right: 8px;
+}
+
+.t-nav-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.t-hero {
+  text-align: center;
+  max-width: 720px;
+  margin: 48px auto 56px;
+  padding: 0 20px;
+}
+
+.t-eyebrow {
+  color: var(--accent-2);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.t-hero h1 {
+  font-size: 2.6rem;
+  font-weight: 700;
+  margin-top: 14px;
+}
+
+.t-lead {
+  color: var(--gold);
+  font-size: 1.1rem;
+  margin-top: 6px;
+}
+
+.t-sub {
+  color: var(--muted);
+  margin-top: 16px;
+  line-height: 1.7;
+}
+
+.t-cta {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+
+.t-stats {
+  display: flex;
+  gap: 36px;
+  justify-content: center;
+  margin-top: 44px;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat strong {
+  display: block;
+  font-size: 1.6rem;
+  color: var(--accent);
+}
+
+.stat span {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.t-grades {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.t-grade {
+  text-align: center;
+}
+
+.t-grade i {
+  font-size: 1.8rem;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.t-grade h3 {
+  font-size: 1.05rem;
+  margin-bottom: 8px;
+}
+
+.t-grade p {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 640px) {
+  .t-hero h1 { font-size: 1.9rem; }
+  .t-stats { gap: 24px; }
+}

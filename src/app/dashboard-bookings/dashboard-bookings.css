@@ -1,0 +1,59 @@
+.filter-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.filter-tab {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 7px 16px;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.filter-tab.active {
+  background: linear-gradient(135deg, var(--accent), #7aa0ff);
+  color: #fff;
+  border-color: transparent;
+  font-weight: 600;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  padding: 8px 16px;
+}
+
+.student-cell span {
+  display: block;
+}
+
+.student-cell small {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.notes-cell {
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.actions-cell {
+  white-space: nowrap;
+}
+
+.actions-cell .btn-sm {
+  font-size: 0.75rem;
+  padding: 4px 12px;
+  margin-right: 6px;
+}
+
+.btn-ghost.danger:hover {
+  border-color: var(--danger);
+  color: var(--danger) !important;
+}

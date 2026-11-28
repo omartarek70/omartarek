@@ -1,0 +1,39 @@
+<div class="page">
+  <h1 class="page-title">{{ gradeLabel }}</h1>
+  <p class="page-sub">Physics like you've never seen it before - pick a section and start.</p>
+
+  <div class="kind-tabs">
+    <button *ngFor="let k of kinds" class="kind-tab" [class.active]="activeKind === k" (click)="setKind(k)">
+      <i class="fas {{ kindMeta[k].icon }}"></i> {{ kindMeta[k].label }}
+    </button>
+  </div>
+
+  <div class="empty-state" *ngIf="loading">
+    <i class="fas fa-circle-notch fa-spin"></i>
+    Loading...
+  </div>
+
+  <div class="lesson-grid" *ngIf="!loading && lessons.length > 0">
+    <div class="lesson-card card-panel" *ngFor="let l of lessons; trackBy: trackById">
+      <div class="lesson-icon"><i class="fas {{ kindMeta[activeKind].icon }}"></i></div>
+      <h3>{{ l.title }}</h3>
+      <p *ngIf="l.description">{{ l.description }}</p>
+      <a *ngIf="l.url" [href]="l.url" target="_blank" rel="noopener" class="btn-ghost btn-sm">
+        Open <i class="fas fa-arrow-up-right-from-square"></i>
+      </a>
+      <span class="lesson-date">{{ l.created_at | date: 'mediumDate' }}</span>
+    </div>
+  </div>
+
+  <div class="empty-state card-panel" *ngIf="!loading && lessons.length === 0">
+    <i class="fas {{ kindMeta[activeKind].icon }}"></i>
+    <h3>No {{ kindMeta[activeKind].label | lowercase }} yet</h3>
+    <p>Your teacher hasn't added anything here yet. Check back soon!</p>
+  </div>
+
+  <div class="grade-nav">
+    <a routerLink="/grades/first" class="grade-nav-link" [class.active]="grade === 'first'">1st</a>
+    <a routerLink="/grades/second" class="grade-nav-link" [class.active]="grade === 'second'">2nd</a>
+    <a routerLink="/grades/third" class="grade-nav-link" [class.active]="grade === 'third'">3rd</a>
+  </div>
+</div>

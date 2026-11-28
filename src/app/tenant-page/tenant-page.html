@@ -1,0 +1,48 @@
+<div class="tenant-landing" *ngIf="tenant">
+  <header class="t-nav">
+    <span class="t-brand"><i class="fas fa-atom"></i> {{ tenant.name }}</span>
+    <div class="t-nav-actions">
+      <a routerLink="/login" class="btn-ghost">Log in</a>
+      <a routerLink="/register" class="btn-accent">Join as student</a>
+    </div>
+  </header>
+
+  <section class="t-hero">
+    <p class="t-eyebrow"><i class="fas fa-atom"></i> Physics Tutoring</p>
+    <h1>{{ tenant.name }}</h1>
+    <p class="t-lead" *ngIf="tenant.teacherName">with {{ tenant.teacherName }}</p>
+    <p class="t-sub">
+      Video lessons, questions, notes and exams for every secondary year.
+      Book your course online and follow your progress.
+    </p>
+    <div class="t-cta">
+      <a routerLink="/register" class="btn-accent btn-lg">Create my student account</a>
+      <a routerLink="/login" class="btn-ghost btn-lg">I already have an account</a>
+    </div>
+    <div class="t-stats" *ngIf="stats">
+      <div class="stat"><strong>{{ stats.students }}</strong><span>Students</span></div>
+      <div class="stat"><strong>{{ stats.lessons }}</strong><span>Lessons</span></div>
+      <div class="stat"><strong>3</strong><span>Secondary years</span></div>
+    </div>
+  </section>
+
+  <section class="t-grades">
+    <div class="t-grade card-panel" *ngFor="let g of grades">
+      <i class="fas {{ g.icon }}"></i>
+      <h3>{{ g.label }}</h3>
+      <p>Full curriculum: explanations, practice questions, notes and exams.</p>
+    </div>
+  </section>
+</div>
+
+<div class="tenant-landing" *ngIf="notFound">
+  <section class="t-hero">
+    <h1>Platform not found</h1>
+    <p class="t-sub">This link does not match any platform. Check the link with your teacher.</p>
+    <div class="t-cta"><a routerLink="/" class="btn-accent">Back to PhysicsHub</a></div>
+  </section>
+</div>
+
+<div class="tenant-landing" *ngIf="!tenant && !notFound">
+  <section class="t-hero"><p class="t-sub">Loading...</p></section>
+</div>

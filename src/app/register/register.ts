@@ -1,77 +1,64 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterModule } from '@angular/router';
-import { DataSevice } from '../data-sevice';
+import { Router, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { AuthService } from '../auth.service';
 
 @Component({
   selector: 'app-register',
-  standalone: true,
-  imports: [ReactiveFormsModule, CommonModule,RouterModule],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink],
   templateUrl: './register.html',
-  styleUrls: ['./register.css'],
+  styleUrl: './register.css',
 })
-export class Register {
-
-  registerForm = new FormGroup({
-    firstName: new FormControl('', [Validators.required, Validators.minLength(2)]),
-    lastName: new FormControl('', [Validators.required, Validators.minLength(2)]),
+export class Register implements OnInit {
+  form = new FormGroup({
+    name: new FormControl('', [Validators.required, Validators.minLength(2)]),
     email: new FormControl('', [Validators.required, Validators.email]),
     username: new FormControl('', [Validators.required, Validators.minLength(3)]),
     password: new FormControl('', [Validators.required, Validators.minLength(6)]),
     confirmPassword: new FormControl('', [Validators.required]),
   });
 
-  isSubmitting = false;
+  tenantName = '';
+  slug = '';
+  submitting = false;
   serverError: string | null = null;
 
-  constructor(private _DataSevice: DataSevice, private _Router: Router) {}
+  constructor(private auth: AuthService, private router: Router) {}
 
-  markAllTouched() {
-    Object.keys(this.registerForm.controls).forEach(key => {
-      this.registerForm.get(key)?.markAsTouched();
+  ngOnInit() {
+    this.slug = this.auth.tenantSlug;
+    if (!this.slug) {
+      this.router.navigate(['/']);
+      return;
+    }
+    this.auth.lookupTenant(this.slug).subscribe({
+      next: (r: any) => (this.tenantName = r.tenant.name),
+      error: () => {},
     });
   }
 
-  submitData() {
+  submit() {
     this.serverError = null;
-    if (this.registerForm.invalid) {
-      this.markAllTouched();
+    if (this.form.invalid) {
+      Object.keys(this.form.controls).forEach((k) => this.form.get(k)?.markAsTouched());
       return;
     }
-
-    const pwd = this.registerForm.get('password')?.value;
-    const cpwd = this.registerForm.get('confirmPassword')?.value;
-    if (pwd !== cpwd) {
-      this.registerForm.get('confirmPassword')?.setErrors({ mismatch: true });
+    if (this.form.get('password')?.value !== this.form.get('confirmPassword')?.value) {
+      this.form.get('confirmPassword')?.setErrors({ mismatch: true });
       return;
     }
-
-    const payload = {
-      firstName: this.registerForm.get('firstName')?.value,
-      lastName: this.registerForm.get('lastName')?.value,
-      email: this.registerForm.get('email')?.value,
-      username: this.registerForm.get('username')?.value,
-      password: pwd
-    };
-
-    this.isSubmitting = true;
-    this._DataSevice.userRegister(payload).subscribe({
-      next: (res: any) => {
-        this.isSubmitting = false;
-        alert('Registration successful! Please login.');
-        this._Router.navigate(['/login']);
+    this.submitting = true;
+    const { name, email, username, password } = this.form.value;
+    this.auth.registerStudent({ tenantSlug: this.slug, name, email, username, password }).subscribe({
+      next: () => {
+        this.submitting = false;
+        this.router.navigate(['/home']);
       },
       error: (err: any) => {
-        this.isSubmitting = false;
-        this.serverError = 'Registration failed. Please try again.';
-        console.error('register error', err);
-      }
+        this.submitting = false;
+        this.serverError = err?.error?.error || 'Registration failed. Please try again.';
+      },
     });
-  }
-
-  clearForm() {
-    this.registerForm.reset();
-    this.serverError = null;
   }
 }

@@ -1,0 +1,108 @@
+.kind-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.kind-tab {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.kind-tab i {
+  margin-right: 6px;
+}
+
+.kind-tab:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.kind-tab.active {
+  background: linear-gradient(135deg, var(--accent), #7aa0ff);
+  border-color: transparent;
+  color: #fff;
+  font-weight: 600;
+}
+
+.lesson-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.lesson-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lesson-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(79, 124, 255, 0.14);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lesson-card h3 {
+  font-size: 1.02rem;
+}
+
+.lesson-card p {
+  color: var(--muted);
+  font-size: 0.87rem;
+  line-height: 1.6;
+  flex: 1;
+}
+
+.lesson-card .btn-ghost {
+  align-self: flex-start;
+  font-size: 0.82rem;
+  padding: 6px 16px;
+}
+
+.lesson-date {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.grade-nav {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 44px;
+}
+
+.grade-nav-link {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid var(--card-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.grade-nav-link:hover {
+  border-color: var(--accent);
+  text-decoration: none;
+}
+
+.grade-nav-link.active {
+  background: linear-gradient(135deg, var(--accent), #7aa0ff);
+  color: #fff;
+  border-color: transparent;
+}

@@ -1,0 +1,24 @@
+<div class="page">
+  <h1 class="page-title">Messages</h1>
+  <p class="page-sub">What students and visitors send through the contact form.</p>
+
+  <div class="empty-state" *ngIf="loading"><i class="fas fa-circle-notch fa-spin"></i> Loading...</div>
+
+  <div class="msg-list" *ngIf="!loading && messages.length > 0">
+    <div class="card-panel msg" *ngFor="let m of messages; trackBy: trackById">
+      <div class="msg-head">
+        <strong>{{ m.name }}</strong>
+        <span class="msg-email">{{ m.email }}</span>
+        <span class="msg-date">{{ m.created_at | date: 'medium' }}</span>
+      </div>
+      <p>{{ m.body }}</p>
+      <a class="btn-ghost btn-sm" [href]="'mailto:' + m.email">Reply by email</a>
+    </div>
+  </div>
+
+  <div class="empty-state card-panel" *ngIf="!loading && messages.length === 0">
+    <i class="fas fa-envelope-open"></i>
+    <h3>No messages yet</h3>
+    <p>Messages from the contact form will appear here.</p>
+  </div>
+</div>

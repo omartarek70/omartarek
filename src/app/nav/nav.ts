@@ -1,52 +1,34 @@
 import { Component } from '@angular/core';
-import { Router, RouterLink, RouterLinkActive } from "@angular/router";
-import { DataSevice } from '../data-sevice';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { AuthService, SessionUser, Tenant } from '../auth.service';
 
 @Component({
   selector: 'app-nav',
-  imports: [RouterLink, RouterLinkActive, CommonModule],
+  imports: [CommonModule, RouterLink, RouterLinkActive],
   templateUrl: './nav.html',
   styleUrl: './nav.css',
 })
 export class Nav {
+  user: SessionUser | null = null;
+  tenant: Tenant | null = null;
+  menuOpen = false;
 
-//   login = false;
-//   constructor(private _Datasevice: DataSevice, private _Router: Router) {
-//     this._Datasevice.islogined.subscribe((x) => {
-//       this.login = x;
-//     })
-//   }
-//   logout(){
-//   this._Datasevice.islogined.next(false);
-//   this._Router.navigate(['/login']);
-// }
+  constructor(public auth: AuthService, private router: Router) {
+    this.auth.user$.subscribe((u) => (this.user = u));
+    this.auth.tenant$.subscribe((t) => (this.tenant = t));
+  }
 
+  get brand(): string {
+    return this.tenant?.name || 'PhysicsHub';
+  }
 
+  logout() {
+    this.menuOpen = false;
+    this.auth.logout();
+  }
 
-// this._DataService.islogined.subscribe((x: boolean) => {
-//   this.isUserLogged = x;
-// });
-  // isUserLogged = false;
-
-  // constructor(private _DataSevice: DataSevice) {}
-
-  // ngOnInit() {
-  //   this._DataSevice.islogined.subscribe((x: boolean) => {
-  //     this.isUserLogged = x;
-  //   });
-  // }
-
-  
-  login=false;
-constructor(private _Datasevice:DataSevice, private _Router:Router){
-  this._Datasevice.islogined.subscribe((x)=>{
-this.login=x;
-  })
-}
-logout(){
-  this._Datasevice.islogined.next(false);
-  this._Router.navigate(['/login']);
-}
-
+  closeMenu() {
+    this.menuOpen = false;
+  }
 }

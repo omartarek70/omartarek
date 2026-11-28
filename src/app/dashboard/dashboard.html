@@ -1,0 +1,84 @@
+<div class="page">
+  <div class="dash-head">
+    <div>
+      <h1 class="page-title">Dashboard</h1>
+      <p class="page-sub">Welcome, {{ auth.user?.name }}. This is your platform's control room.</p>
+    </div>
+    <span class="plan-badge"><i class="fas fa-bolt"></i> {{ auth.tenant?.plan | titlecase }} plan</span>
+  </div>
+
+  <div class="share-box card-panel">
+    <div>
+      <h3>Your page</h3>
+      <p>Share this link with your students so they can join.</p>
+    </div>
+    <code>/t/{{ auth.tenant?.slug }}</code>
+    <a [routerLink]="['/t', auth.tenant?.slug]" class="btn-ghost btn-sm">Open <i class="fas fa-arrow-up-right-from-square"></i></a>
+  </div>
+
+  <div class="stat-grid" *ngIf="!loading">
+    <div class="stat-card card-panel">
+      <i class="fas fa-user-graduate"></i>
+      <strong>{{ students.length }}</strong>
+      <span>Students</span>
+    </div>
+    <div class="stat-card card-panel">
+      <i class="fas fa-calendar-check"></i>
+      <strong>{{ bookings.length }}</strong>
+      <span>Bookings</span>
+    </div>
+    <div class="stat-card card-panel">
+      <i class="fas fa-clock"></i>
+      <strong>{{ pendingCount }}</strong>
+      <span>Pending</span>
+    </div>
+    <div class="stat-card card-panel">
+      <i class="fas fa-book-open"></i>
+      <strong>{{ lessons.length }}</strong>
+      <span>Lessons</span>
+    </div>
+  </div>
+
+  <div class="dash-cols">
+    <div class="card-panel">
+      <div class="panel-head">
+        <h2>Latest bookings</h2>
+        <a routerLink="/dashboard/bookings">View all</a>
+      </div>
+      <div class="empty-state" *ngIf="!loading && bookings.length === 0">
+        <i class="fas fa-calendar-xmark"></i>
+        <p>No bookings yet. Share your page link with students!</p>
+      </div>
+      <table class="table-dark-soft" *ngIf="recentBookings.length > 0">
+        <thead><tr><th>Student</th><th>Year</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let b of recentBookings">
+            <td>{{ b.student_name }}</td>
+            <td>{{ gradeLabel(b.grade) }}</td>
+            <td><span class="badge-status badge-{{ b.status }}">{{ b.status }}</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card-panel">
+      <div class="panel-head">
+        <h2>Quick actions</h2>
+      </div>
+      <div class="quick-actions">
+        <a routerLink="/dashboard/lessons" class="quick-action">
+          <i class="fas fa-plus"></i> Add a lesson
+        </a>
+        <a routerLink="/dashboard/bookings" class="quick-action">
+          <i class="fas fa-calendar-check"></i> Manage bookings
+        </a>
+        <a routerLink="/dashboard/students" class="quick-action">
+          <i class="fas fa-user-graduate"></i> See students
+        </a>
+        <a routerLink="/dashboard/messages" class="quick-action">
+          <i class="fas fa-envelope"></i> Read messages
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

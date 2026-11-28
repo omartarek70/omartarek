@@ -1,0 +1,66 @@
+.lessons-layout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.add-form h2 {
+  font-size: 1.05rem;
+  margin-bottom: 16px;
+}
+
+.lessons-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lesson-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+}
+
+.lesson-kind {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(79, 124, 255, 0.14);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.lesson-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.lesson-info strong {
+  display: block;
+  font-size: 0.94rem;
+}
+
+.lesson-info small {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.lesson-row .btn-sm {
+  font-size: 0.78rem;
+  padding: 5px 14px;
+  flex-shrink: 0;
+}
+
+.btn-ghost.danger:hover {
+  border-color: var(--danger);
+  color: var(--danger) !important;
+}
+
+@media (max-width: 860px) {
+  .lessons-layout { grid-template-columns: 1fr; }
+}

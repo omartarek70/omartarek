@@ -3,6 +3,12 @@
     <h2>Create Account</h2>
 
     <form [formGroup]="registerForm" (ngSubmit)="submitData()">
+      <div class="input-group full-width">
+        <input type="text" formControlName="teacherCode" placeholder="Teacher's code (e.g. mr-omar-physics)" required />
+        <div class="field-error" *ngIf="registerForm.get('teacherCode')?.touched && registerForm.get('teacherCode')?.invalid">
+          <small>Enter your teacher's platform code.</small>
+        </div>
+      </div>
       <div class="input-group">
         <input type="text" formControlName="firstName" placeholder="First name" required />
         <div class="field-error" *ngIf="registerForm.get('firstName')?.touched && registerForm.get('firstName')?.invalid">

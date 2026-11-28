@@ -1,42 +1,48 @@
-<div class="auth-screen">
-  <div class="auth-card card-panel">
-    <a routerLink="/" class="back-link"><i class="fas fa-arrow-left"></i> Back</a>
-    <div class="auth-icon"><i class="fas fa-chalkboard-teacher"></i></div>
-    <h1>Create your platform</h1>
-    <p class="auth-sub">Your own physics tutoring space - free plan, ready in a minute.</p>
+<div class="login-wrapper">
+  <div class="login-page">
+    <h2>Create Account</h2>
+    <p class="sub">Teacher account - this also creates your own platform.</p>
 
     <form [formGroup]="form" (ngSubmit)="submit()">
-      <label class="form-label" for="platformName">Platform name</label>
-      <input id="platformName" class="form-control" formControlName="platformName"
-             placeholder="e.g. Mr. Omar Physics" [class.is-invalid]="form.get('platformName')?.touched && form.get('platformName')?.invalid">
-      <div class="slug-preview" *ngIf="slugPreview">
-        Your page: <strong>/t/{{ slugPreview }}</strong>
-      </div>
-
-      <div class="row g-3 mt-1">
-        <div class="col-md-6">
-          <label class="form-label" for="name">Your name</label>
-          <input id="name" class="form-control" formControlName="name" placeholder="Omar Tarek">
+      <div class="input-group full-width">
+        <input type="text" formControlName="platformName" placeholder="Platform name (e.g. Mr. Omar Physics)" required />
+        <div class="field-error" *ngIf="form.get('platformName')?.touched && form.get('platformName')?.invalid">
+          <small>Platform name is required (3+ characters).</small>
         </div>
-        <div class="col-md-6">
-          <label class="form-label" for="username">Username</label>
-          <input id="username" class="form-control" formControlName="username" placeholder="omar_teacher">
+        <div class="slug-preview" *ngIf="slugPreview">Your page: /t/{{ slugPreview }}</div>
+      </div>
+      <div class="input-group">
+        <input type="text" formControlName="name" placeholder="Your name" required />
+        <div class="field-error" *ngIf="form.get('name')?.touched && form.get('name')?.invalid">
+          <small>Your name is required.</small>
         </div>
       </div>
+      <div class="input-group">
+        <input type="text" formControlName="username" placeholder="Username" required />
+        <div class="field-error" *ngIf="form.get('username')?.touched && form.get('username')?.invalid">
+          <small>Username is required (3+ characters).</small>
+        </div>
+      </div>
+      <div class="input-group full-width">
+        <input type="email" formControlName="email" placeholder="Email" required />
+        <div class="field-error" *ngIf="form.get('email')?.touched && form.get('email')?.invalid">
+          <small>Enter a valid email.</small>
+        </div>
+      </div>
+      <div class="input-group full-width">
+        <input type="password" formControlName="password" placeholder="Password (6+ characters)" required />
+        <div class="field-error" *ngIf="form.get('password')?.touched && form.get('password')?.invalid">
+          <small>Minimum 6 characters.</small>
+        </div>
+      </div>
 
-      <label class="form-label mt-3" for="email">Email</label>
-      <input id="email" type="email" class="form-control" formControlName="email" placeholder="you@example.com">
+      <div class="server-error" *ngIf="serverError">{{ serverError }}</div>
 
-      <label class="form-label mt-3" for="password">Password</label>
-      <input id="password" type="password" class="form-control" formControlName="password" placeholder="At least 6 characters">
-
-      <div class="alert-soft mt-3" *ngIf="serverError">{{ serverError }}</div>
-
-      <button class="btn-accent w-100 mt-4" type="submit" [disabled]="submitting">
-        {{ submitting ? 'Creating...' : 'Create platform' }}
+      <button type="submit" [disabled]="submitting">
+        {{ submitting ? 'Creating...' : 'Create my platform' }}
       </button>
     </form>
 
-    <p class="auth-alt">Already have a platform? <a routerLink="/login">Log in</a></p>
+    <p class="alt-row">Already have a platform? <a routerLink="/login">Log in</a></p>
   </div>
 </div>

@@ -8,20 +8,10 @@
       I'm a Teacher <span dir="rtl" lang="ar">· أنا مدرس</span>
     </a>
 
-    <div class="student-block">
-      <p class="role-label">
-        <i class="fas fa-user-graduate"></i>
-        I'm a Student <span dir="rtl" lang="ar">· أنا طالب</span>
-      </p>
-      <div class="input-group">
-        <input id="slug" type="text" placeholder="Teacher's code · كود المدرس"
-               [formControl]="slugControl" (keydown.enter)="continueAsStudent()">
-      </div>
-      <div class="server-error" *ngIf="slugError">{{ slugError }}</div>
-      <button type="button" class="join-btn" (click)="continueAsStudent()" [disabled]="checking">
-        {{ checking ? 'Checking...' : 'Join' }} <span dir="rtl" lang="ar" *ngIf="!checking">· دخول</span>
-      </button>
-    </div>
+    <a routerLink="/register" class="role-btn student-btn">
+      <i class="fas fa-user-graduate"></i>
+      I'm a Student <span dir="rtl" lang="ar">· أنا طالب</span>
+    </a>
 
     <p class="login-row">
       Already have an account? <a routerLink="/login">Log in</a> <span dir="rtl" lang="ar">· تسجيل الدخول</span>

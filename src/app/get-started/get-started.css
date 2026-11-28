@@ -1,63 +1,146 @@
-.auth-screen {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 40px 16px;
-  background:
-    radial-gradient(700px 380px at 80% -10%, rgba(79, 124, 255, 0.16), transparent 60%),
-    var(--bg);
-}
-
-.auth-card {
+:host {
+  display: block;
   width: 100%;
-  max-width: 480px;
-  position: relative;
+  height: 100%;
+  font-family: 'Poppins', sans-serif;
 }
 
-.back-link {
-  color: var(--muted);
-  font-size: 0.85rem;
-  display: inline-block;
-  margin-bottom: 18px;
-}
-
-.auth-icon {
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
-  background: rgba(19, 54, 123, 0.12);
-  color: var(--accent);
+.login-wrapper {
   display: flex;
-  align-items: center;
   justify-content: center;
-  font-size: 1.4rem;
-  margin-bottom: 16px;
+  align-items: center;
+  min-height: 100vh;
+  width: 100%;
+  padding: 30px 16px;
+  background: linear-gradient(-45deg, #0b0f3f, #1c2566, #4c2b9f, #8d34ce);
+  background-size: 400% 400%;
+  animation: gradientMove 12s ease infinite;
 }
 
-.auth-card h1 {
-  font-size: 1.5rem;
+.login-page {
+  width: 500px;
+  max-width: 100%;
+  padding: 40px 30px;
+  text-align: center;
+  background: rgba(255,255,255,0.05);
+  border-radius: 20px;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  animation: popIn 0.8s cubic-bezier(.26,.53,.74,1.48);
 }
 
-.auth-sub {
-  color: var(--muted);
-  font-size: 0.9rem;
-  margin: 8px 0 24px;
+.login-page h2 {
+  color: #fff;
+  margin-bottom: 6px;
+  font-size: 28px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.sub {
+  color: rgba(255,255,255,0.75);
+  font-size: 13px;
+  margin-bottom: 24px;
+}
+
+.login-page form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px 10px;
+}
+
+.input-group.full-width {
+  grid-column: span 2;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 15px;
+  border: none;
+  border-radius: 12px;
+  outline: none;
+  font-size: 15px;
+  color: #fff;
+  background: rgba(255,255,255,0.12);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.input-group input::placeholder {
+  color: rgba(255,255,255,0.8);
+}
+
+.input-group input:focus {
+  background: rgba(255,255,255,0.2);
+  box-shadow: 0 0 6px rgba(255,255,255,0.2);
+}
+
+.field-error small {
+  color: #ffdede;
+  font-size: 12px;
+  margin-top: 5px;
+  display: block;
+  text-align: left;
 }
 
 .slug-preview {
-  color: var(--muted);
-  font-size: 0.8rem;
+  color: rgba(255,255,255,0.8);
+  font-size: 12px;
   margin-top: 6px;
+  text-align: left;
 }
 
-.slug-preview strong {
-  color: var(--accent-2);
-}
-
-.auth-alt {
+.server-error {
+  grid-column: span 2;
+  color: #ffdede;
+  font-size: 13px;
   text-align: center;
-  color: var(--muted);
-  font-size: 0.85rem;
-  margin-top: 20px;
+}
+
+.login-page button {
+  grid-column: span 2;
+  width: 100%;
+  padding: 14px 0;
+  margin-top: 10px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #fff, #ccc, #ffdede);
+  font-size: 16px;
+  font-weight: bold;
+  color: #4c2b9f;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+}
+
+.login-page button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(255,255,255,0.3);
+}
+
+.login-page button:disabled {
+  opacity: 0.7;
+  cursor: default;
+  transform: none;
+}
+
+.alt-row {
+  margin-top: 22px;
+  color: rgba(255,255,255,0.8);
+  font-size: 14px;
+}
+
+.alt-row a {
+  color: #fff;
+  font-weight: 600;
+}
+
+@keyframes gradientMove {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+@keyframes popIn {
+  0% {opacity: 0; transform: scale(0.7);}
+  100% {opacity: 1; transform: scale(1);}
 }

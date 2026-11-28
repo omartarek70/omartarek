@@ -13,6 +13,7 @@ import { AuthService } from '../auth.service';
 })
 export class Register {
   registerForm = new FormGroup({
+    teacherCode: new FormControl('', [Validators.required]),
     firstName: new FormControl('', [Validators.required, Validators.minLength(2)]),
     lastName: new FormControl('', [Validators.required, Validators.minLength(2)]),
     email: new FormControl('', [Validators.required, Validators.email]),
@@ -25,8 +26,9 @@ export class Register {
   serverError: string | null = null;
 
   constructor(private auth: AuthService, private _Router: Router) {
-    if (!this.auth.tenantSlug) {
-      this._Router.navigate(['/']);
+    const slug = this.auth.tenantSlug;
+    if (slug) {
+      this.registerForm.get('teacherCode')?.setValue(slug);
     }
   }
 
@@ -50,9 +52,12 @@ export class Register {
       return;
     }
 
-    const tenantSlug = this.auth.tenantSlug;
+    const tenantSlug = (this.registerForm.get('teacherCode')?.value || '')
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9-]/g, '');
     if (!tenantSlug) {
-      this.serverError = 'Open your teacher\'s link or enter their platform code first.';
+      this.serverError = 'Enter your teacher\'s platform code.';
       return;
     }
 

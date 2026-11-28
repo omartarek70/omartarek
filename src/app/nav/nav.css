@@ -238,3 +238,13 @@
     transform: rotate(10deg) scale(1.1); 
     text-shadow: 0 0 10px #FFD700;
 }
+
+@media (max-width: 576px) {
+    .navbar-light .navbar-brand h2.text-header {
+        font-size: 1.1rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 72vw;
+    }
+}

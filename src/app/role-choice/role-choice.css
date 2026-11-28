@@ -1,8 +1,8 @@
 .landing {
   min-height: 100vh;
   background:
-    radial-gradient(800px 400px at 85% -10%, rgba(79, 124, 255, 0.18), transparent 60%),
-    radial-gradient(700px 380px at 5% 10%, rgba(34, 211, 238, 0.12), transparent 60%),
+    radial-gradient(800px 400px at 85% -10%, rgba(19, 54, 123, 0.08), transparent 60%),
+    radial-gradient(700px 380px at 5% 10%, rgba(19, 54, 123, 0.06), transparent 60%),
     var(--bg);
   padding-bottom: 60px;
 }
@@ -35,7 +35,7 @@
 .hero h1 {
   font-size: 2.6rem;
   font-weight: 700;
-  background: linear-gradient(90deg, #fff, #9db8ff);
+  background: none;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -110,12 +110,12 @@
 }
 
 .icon-wrap.teacher {
-  background: rgba(79, 124, 255, 0.15);
+  background: rgba(19, 54, 123, 0.12);
   color: var(--accent);
 }
 
 .icon-wrap.student {
-  background: rgba(34, 211, 238, 0.12);
+  background: rgba(19, 54, 123, 0.08);
   color: var(--accent-2);
 }
 

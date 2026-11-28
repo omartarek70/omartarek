@@ -13,40 +13,32 @@ export class Contact {
   form = new FormGroup({
     name: new FormControl('', [Validators.required]),
     email: new FormControl('', [Validators.required, Validators.email]),
-    message: new FormControl('', [Validators.required, Validators.minLength(5)]),
+    message: new FormControl('', [Validators.required]),
   });
 
-  submitting = false;
-  success = false;
+  sending = false;
+  sent = false;
   serverError: string | null = null;
 
-  constructor(public auth: AuthService) {
-    const u = this.auth.user;
-    if (u) {
-      this.form.patchValue({ name: u.name, email: u.email });
-    }
-  }
+  constructor(private auth: AuthService) {}
 
   submit() {
     this.serverError = null;
-    this.success = false;
     if (this.form.invalid) {
       Object.keys(this.form.controls).forEach((k) => this.form.get(k)?.markAsTouched());
       return;
     }
-    this.submitting = true;
-    this.auth
-      .sendMessage({ tenantSlug: this.auth.tenantSlug, ...this.form.value })
-      .subscribe({
-        next: () => {
-          this.submitting = false;
-          this.success = true;
-          this.form.get('message')?.reset();
-        },
-        error: (err: any) => {
-          this.submitting = false;
-          this.serverError = err?.error?.error || 'Could not send your message. Please try again.';
-        },
-      });
+    this.sending = true;
+    this.auth.sendMessage({ tenantSlug: this.auth.tenantSlug, ...this.form.value }).subscribe({
+      next: () => {
+        this.sending = false;
+        this.sent = true;
+        this.form.reset();
+      },
+      error: (err: any) => {
+        this.sending = false;
+        this.serverError = err?.error?.error || 'Could not send your message. Please try again.';
+      },
+    });
   }
 }

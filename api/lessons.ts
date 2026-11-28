@@ -3,7 +3,7 @@ import { authUser } from './_lib/auth.js';
 import { del } from '@vercel/blob';
 
 const GRADES = ['first', 'second', 'third'];
-const KINDS = ['video', 'questions', 'notes', 'exams'];
+const KINDS = ['video', 'questions', 'notes', 'exams', 'evaluation', 'assignments'];
 
 export default async function handler(req: any, res: any) {
   try {

@@ -1,34 +1,33 @@
-import { Component } from '@angular/core';
-import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { Component, OnInit } from '@angular/core';
+import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { AuthService, SessionUser, Tenant } from '../auth.service';
+import { AuthService } from '../auth.service';
 
 @Component({
   selector: 'app-nav',
-  imports: [CommonModule, RouterLink, RouterLinkActive],
+  imports: [RouterModule, CommonModule],
   templateUrl: './nav.html',
   styleUrl: './nav.css',
 })
-export class Nav {
-  user: SessionUser | null = null;
-  tenant: Tenant | null = null;
-  menuOpen = false;
+export class Nav implements OnInit {
+  constructor(public auth: AuthService, private router: Router) {}
 
-  constructor(public auth: AuthService, private router: Router) {
-    this.auth.user$.subscribe((u) => (this.user = u));
-    this.auth.tenant$.subscribe((t) => (this.tenant = t));
+  ngOnInit() {}
+
+  get login(): boolean {
+    return this.auth.isLoggedIn;
+  }
+
+  get isTeacher(): boolean {
+    return this.auth.role === 'teacher';
   }
 
   get brand(): string {
-    return this.tenant?.name || 'PhysicsHub';
+    return this.auth.tenant?.name || localStorage.getItem('pt_tenant_name') || 'Physics';
   }
 
   logout() {
-    this.menuOpen = false;
     this.auth.logout();
-  }
-
-  closeMenu() {
-    this.menuOpen = false;
+    this.router.navigate(['/']);
   }
 }

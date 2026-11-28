@@ -1,64 +1,81 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../auth.service';
 
 @Component({
   selector: 'app-register',
-  imports: [CommonModule, ReactiveFormsModule, RouterLink],
+  standalone: true,
+  imports: [ReactiveFormsModule, CommonModule, RouterModule],
   templateUrl: './register.html',
-  styleUrl: './register.css',
+  styleUrls: ['./register.css'],
 })
-export class Register implements OnInit {
-  form = new FormGroup({
-    name: new FormControl('', [Validators.required, Validators.minLength(2)]),
+export class Register {
+  registerForm = new FormGroup({
+    firstName: new FormControl('', [Validators.required, Validators.minLength(2)]),
+    lastName: new FormControl('', [Validators.required, Validators.minLength(2)]),
     email: new FormControl('', [Validators.required, Validators.email]),
     username: new FormControl('', [Validators.required, Validators.minLength(3)]),
     password: new FormControl('', [Validators.required, Validators.minLength(6)]),
     confirmPassword: new FormControl('', [Validators.required]),
   });
 
-  tenantName = '';
-  slug = '';
-  submitting = false;
+  isSubmitting = false;
   serverError: string | null = null;
 
-  constructor(private auth: AuthService, private router: Router) {}
+  constructor(private auth: AuthService, private _Router: Router) {}
 
-  ngOnInit() {
-    this.slug = this.auth.tenantSlug;
-    if (!this.slug) {
-      this.router.navigate(['/']);
-      return;
-    }
-    this.auth.lookupTenant(this.slug).subscribe({
-      next: (r: any) => (this.tenantName = r.tenant.name),
-      error: () => {},
+  markAllTouched() {
+    Object.keys(this.registerForm.controls).forEach((key) => {
+      this.registerForm.get(key)?.markAsTouched();
     });
   }
 
-  submit() {
+  submitData() {
     this.serverError = null;
-    if (this.form.invalid) {
-      Object.keys(this.form.controls).forEach((k) => this.form.get(k)?.markAsTouched());
+    if (this.registerForm.invalid) {
+      this.markAllTouched();
       return;
     }
-    if (this.form.get('password')?.value !== this.form.get('confirmPassword')?.value) {
-      this.form.get('confirmPassword')?.setErrors({ mismatch: true });
+
+    const pwd = this.registerForm.get('password')?.value;
+    const cpwd = this.registerForm.get('confirmPassword')?.value;
+    if (pwd !== cpwd) {
+      this.registerForm.get('confirmPassword')?.setErrors({ mismatch: true });
       return;
     }
-    this.submitting = true;
-    const { name, email, username, password } = this.form.value;
-    this.auth.registerStudent({ tenantSlug: this.slug, name, email, username, password }).subscribe({
+
+    const tenantSlug = this.auth.tenantSlug;
+    if (!tenantSlug) {
+      this.serverError = 'Open your teacher\'s link or enter their platform code first.';
+      return;
+    }
+
+    const payload = {
+      tenantSlug,
+      name: `${this.registerForm.get('firstName')?.value} ${this.registerForm.get('lastName')?.value}`.trim(),
+      email: this.registerForm.get('email')?.value,
+      username: this.registerForm.get('username')?.value,
+      password: pwd,
+    };
+
+    this.isSubmitting = true;
+    this.auth.registerStudent(payload).subscribe({
       next: () => {
-        this.submitting = false;
-        this.router.navigate(['/home']);
+        this.isSubmitting = false;
+        alert('Registration successful! Please login.');
+        this._Router.navigate(['/login']);
       },
       error: (err: any) => {
-        this.submitting = false;
+        this.isSubmitting = false;
         this.serverError = err?.error?.error || 'Registration failed. Please try again.';
       },
     });
+  }
+
+  clearForm() {
+    this.registerForm.reset();
+    this.serverError = null;
   }
 }

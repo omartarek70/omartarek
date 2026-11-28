@@ -1,61 +1,50 @@
-import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { Component } from '@angular/core';
+import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../auth.service';
 
 @Component({
   selector: 'app-login',
-  imports: [CommonModule, ReactiveFormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule],
   templateUrl: './login.html',
   styleUrl: './login.css',
 })
-export class Login implements OnInit {
-  form = new FormGroup({
-    identifier: new FormControl('', [Validators.required]),
-    password: new FormControl('', [Validators.required]),
+export class Login {
+  loginform = new FormGroup({
+    username: new FormControl(),
+    password: new FormControl(),
   });
 
-  tenantName = '';
-  slug = '';
-  submitting = false;
-  serverError: string | null = null;
+  constructor(private auth: AuthService, private _Router: Router) {}
 
-  constructor(private auth: AuthService, private router: Router) {}
-
-  ngOnInit() {
-    this.slug = this.auth.tenantSlug;
-    if (!this.slug) {
-      this.router.navigate(['/']);
-      return;
-    }
-    this.auth.lookupTenant(this.slug).subscribe({
-      next: (r: any) => (this.tenantName = r.tenant.name),
-      error: () => {},
-    });
-    if (this.auth.isLoggedIn) {
-      this.router.navigate([this.auth.role === 'teacher' ? '/dashboard' : '/home']);
-    }
+  goRegister() {
+    this._Router.navigate(['/register']);
   }
 
-  submit() {
-    this.serverError = null;
-    if (this.form.invalid) {
-      Object.keys(this.form.controls).forEach((k) => this.form.get(k)?.markAsTouched());
+  submitData() {
+    const tenantSlug = this.auth.tenantSlug;
+    if (!tenantSlug) {
+      alert('Open your teacher\'s link or enter their platform code first.');
+      this._Router.navigate(['/']);
       return;
     }
-    this.submitting = true;
-    this.auth
-      .login({ tenantSlug: this.slug, ...this.form.value })
-      .subscribe({
-        next: (r: any) => {
-          this.submitting = false;
-          this.router.navigate([r.user.role === 'teacher' ? '/dashboard' : '/home']);
-        },
-        error: (err: any) => {
-          this.submitting = false;
-          this.serverError = err?.error?.error || 'Login failed. Please try again.';
-        },
-      });
+    const payload = {
+      tenantSlug,
+      identifier: this.loginform.value.username,
+      password: this.loginform.value.password,
+    };
+    this.auth.login(payload).subscribe({
+      next: (r: any) => {
+        if (r?.user?.role === 'teacher') {
+          this._Router.navigate(['/dashboard']);
+        } else {
+          this._Router.navigate(['/home']);
+        }
+      },
+      error: () => {
+        alert('Login failed');
+      },
+    });
   }
 }

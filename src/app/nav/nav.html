@@ -1,29 +1,33 @@
-<nav class="topnav">
-  <a class="topnav-brand" [routerLink]="user ? (auth.role === 'teacher' ? '/dashboard' : '/home') : '/'">
-    <i class="fas fa-atom"></i> {{ brand }}
-  </a>
-  <button class="topnav-toggle" (click)="menuOpen = !menuOpen" aria-label="Menu">
-    <i class="fas" [class.fa-bars]="!menuOpen" [class.fa-xmark]="menuOpen"></i>
-  </button>
-  <div class="topnav-links" [class.open]="menuOpen">
-    <ng-container *ngIf="user && auth.role === 'student'">
-      <a routerLink="/home" routerLinkActive="active" (click)="closeMenu()">Home</a>
-      <a routerLink="/grades/first" routerLinkActive="active" (click)="closeMenu()">1st Secondary</a>
-      <a routerLink="/grades/second" routerLinkActive="active" (click)="closeMenu()">2nd Secondary</a>
-      <a routerLink="/grades/third" routerLinkActive="active" (click)="closeMenu()">3rd Secondary</a>
-      <a routerLink="/my-bookings" routerLinkActive="active" (click)="closeMenu()">My Bookings</a>
-      <a routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">Contact</a>
-      <a routerLink="/book" class="nav-cta" (click)="closeMenu()">Book a Course</a>
-    </ng-container>
-    <ng-container *ngIf="user && auth.role === 'teacher'">
-      <a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="closeMenu()">Dashboard</a>
-      <a routerLink="/dashboard/bookings" routerLinkActive="active" (click)="closeMenu()">Bookings</a>
-      <a routerLink="/dashboard/lessons" routerLinkActive="active" (click)="closeMenu()">Lessons</a>
-      <a routerLink="/dashboard/students" routerLinkActive="active" (click)="closeMenu()">Students</a>
-      <a routerLink="/dashboard/messages" routerLinkActive="active" (click)="closeMenu()">Messages</a>
-      <a [routerLink]="['/t', tenant?.slug]" class="nav-cta" (click)="closeMenu()">My Page</a>
-    </ng-container>
-    <span class="topnav-user" *ngIf="user"><i class="fas fa-circle-user"></i> {{ user.name }}</span>
-    <button class="nav-logout" *ngIf="user" (click)="logout()"><i class="fas fa-right-from-bracket"></i> Logout</button>
-  </div>
-</nav>
+<div class="container-fluid position-relative p-0">
+    <nav class="navbar navbar-expand-lg navbar-light px-4 px-lg-5 py-3 py-lg-0">
+        <a class="navbar-brand p-0 text-jor">
+            <h2 class="m-0 text-header"><i class="fas fa-chalkboard-teacher  me-3 text-icon"></i>{{ brand }}</h2>
+
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+            <span class="fa fa-bars"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+            <div class="navbar-nav ms-auto py-0" *ngIf="login && !isTeacher">
+                <a routerLink="home" class="nav-item nav-link" routerLinkActive="active">Home</a>
+                <a routerLink="frist" class="nav-item nav-link" routerLinkActive="active">First secondary</a>
+                <a routerLink="second" class="nav-item nav-link" routerLinkActive="active">second secondary</a>
+                <a routerLink="third" class="nav-item nav-link" routerLinkActive="active">third secondary</a>
+                <a routerLink="contact" class="nav-item nav-link" routerLinkActive="active">Contact</a>
+            </div>
+            <div class="navbar-nav ms-auto py-0" *ngIf="login && isTeacher">
+                <a routerLink="dashboard" class="nav-item nav-link" routerLinkActive="active">Dashboard</a>
+                <a routerLink="dashboard/lessons" class="nav-item nav-link" routerLinkActive="active">Lessons</a>
+                <a routerLink="dashboard/bookings" class="nav-item nav-link" routerLinkActive="active">Bookings</a>
+                <a routerLink="dashboard/students" class="nav-item nav-link" routerLinkActive="active">Students</a>
+                <a routerLink="dashboard/messages" class="nav-item nav-link" routerLinkActive="active">Messages</a>
+            </div>
+            <div class="navbar-nav ms-auto py-0" *ngIf="!login">
+                <a class="nav-item nav-link" routerLink="/register" routerLinkActive="active">Register</a>
+                <a class="nav-item nav-link" routerLink="/login" routerLinkActive="active">Login</a>
+            </div>
+            <a routerLink="book" class="btn bttnn rounded-pill py-2 px-4 ms-lg-4" *ngIf="login && !isTeacher">Book Now</a>
+            <button class="btn btn-outline-danger ms-3" (click)="logout()" *ngIf="login">Logout</button>
+        </div>
+    </nav>
+</div>

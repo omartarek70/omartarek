@@ -1,5 +1,6 @@
 import { ensureSchema, json, readBody, sql } from './_lib/db';
 import { authUser } from './_lib/auth';
+import { del } from '@vercel/blob';
 
 const GRADES = ['first', 'second', 'third'];
 const KINDS = ['video', 'questions', 'notes', 'exams'];
@@ -49,7 +50,11 @@ export default async function handler(req: any, res: any) {
       if (auth.role !== 'teacher') return json(res, 403, { error: 'Teachers only' });
       const id = Number(req.query?.id || 0);
       if (!id) return json(res, 400, { error: 'Missing id' });
-      await q`DELETE FROM lessons WHERE id = ${id} AND tenant_id = ${auth.tid}`;
+      const rows = await q`DELETE FROM lessons WHERE id = ${id} AND tenant_id = ${auth.tid} RETURNING url`;
+      const url = rows[0]?.url || '';
+      if (url.includes('.blob.vercel-storage.com')) {
+        try { await del(url); } catch { /* blob already gone */ }
+      }
       return json(res, 200, { ok: true });
     }
 

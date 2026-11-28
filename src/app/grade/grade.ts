@@ -63,6 +63,10 @@ export class Grade implements OnInit {
     });
   }
 
+  isVideoUrl(url: string): boolean {
+    return /\.(mp4|webm|mov)(\?|$)/i.test(url || '') || (url || '').includes('.blob.vercel-storage.com');
+  }
+
   trackById(_: number, item: any) {
     return item.id;
   }

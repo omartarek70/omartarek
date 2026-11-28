@@ -14,11 +14,12 @@
   </div>
 
   <div class="lesson-grid" *ngIf="!loading && lessons.length > 0">
-    <div class="lesson-card card-panel" *ngFor="let l of lessons; trackBy: trackById">
+    <div class="lesson-card card-panel" [class.wide]="activeKind === 'video' && isVideoUrl(l.url)" *ngFor="let l of lessons; trackBy: trackById">
       <div class="lesson-icon"><i class="fas {{ kindMeta[activeKind].icon }}"></i></div>
       <h3>{{ l.title }}</h3>
       <p *ngIf="l.description">{{ l.description }}</p>
-      <a *ngIf="l.url" [href]="l.url" target="_blank" rel="noopener" class="btn-ghost btn-sm">
+      <video *ngIf="activeKind === 'video' && isVideoUrl(l.url)" controls playsinline [src]="l.url"></video>
+      <a *ngIf="l.url && !(activeKind === 'video' && isVideoUrl(l.url))" [href]="l.url" target="_blank" rel="noopener" class="btn-ghost btn-sm">
         Open <i class="fas fa-arrow-up-right-from-square"></i>
       </a>
       <span class="lesson-date">{{ l.created_at | date: 'mediumDate' }}</span>

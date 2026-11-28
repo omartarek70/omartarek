@@ -1,6 +1,6 @@
 <div class="page">
   <h1 class="page-title">Lessons</h1>
-  <p class="page-sub">Add video lessons, questions, notes and exams. Students see them on their year page.</p>
+  <p class="page-sub">Upload videos, questions, notes and exams - or paste a link. Students see them on their year page.</p>
 
   <div class="lessons-layout">
     <form class="card-panel add-form" [formGroup]="form" (ngSubmit)="submit()">
@@ -29,13 +29,29 @@
       <textarea id="description" class="form-control" rows="2" formControlName="description"
                 placeholder="What does this cover?"></textarea>
 
-      <label class="form-label mt-3" for="url">Link (optional)</label>
-      <input id="url" class="form-control" formControlName="url" placeholder="https://... (video, PDF, form)">
+      <label class="form-label mt-3">Upload a file</label>
+      <label class="file-drop" [class.has-file]="selectedFile">
+        <input type="file" accept="video/mp4,video/webm,video/quicktime,application/pdf,image/jpeg,image/png,image/webp"
+               (change)="onFileChange($event)" hidden>
+        <i class="fas" [class.fa-cloud-arrow-up]="!selectedFile" [class.fa-file-circle-check]="selectedFile"></i>
+        <span *ngIf="!selectedFile">Choose a video, PDF or image</span>
+        <span *ngIf="selectedFile">{{ selectedFile.name }} ({{ selectedFile.size / 1048576 | number: '1.0-1' }} MB)</span>
+      </label>
+
+      <div class="divider"><span>or</span></div>
+
+      <label class="form-label" for="url">Paste a link</label>
+      <input id="url" class="form-control" formControlName="url" placeholder="https://... (YouTube, Drive, form)">
+
+      <div class="progress-wrap" *ngIf="uploading">
+        <div class="progress-bar" [style.width.%]="uploadProgress"></div>
+        <span>{{ uploadProgress }}%</span>
+      </div>
 
       <div class="alert-soft mt-3" *ngIf="serverError">{{ serverError }}</div>
 
       <button class="btn-accent mt-4 w-100" type="submit" [disabled]="submitting">
-        {{ submitting ? 'Adding...' : 'Add' }}
+        {{ uploading ? 'Uploading ' + uploadProgress + '%...' : (submitting ? 'Adding...' : 'Add') }}
       </button>
     </form>
 
@@ -45,7 +61,7 @@
       <div class="empty-state card-panel" *ngIf="!loading && lessons.length === 0">
         <i class="fas fa-book-open"></i>
         <h3>No content yet</h3>
-        <p>Add your first lesson, questions, notes or exam from the form.</p>
+        <p>Upload your first video, questions, notes or exam from the form.</p>
       </div>
 
       <div class="lesson-row card-panel" *ngFor="let l of lessons; trackBy: trackById">

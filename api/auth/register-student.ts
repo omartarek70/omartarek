@@ -1,5 +1,5 @@
-import { ensureSchema, json, readBody, sql } from '../_lib/db';
-import { hashPassword, signToken } from '../_lib/auth';
+import { ensureSchema, json, readBody, sql } from '../_lib/db.js';
+import { hashPassword, signToken } from '../_lib/auth.js';
 
 export default async function handler(req: any, res: any) {
   if (req.method !== 'POST') return json(res, 405, { error: 'Method not allowed' });

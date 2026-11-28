@@ -1,5 +1,5 @@
-import { ensureSchema, json, readBody, sql } from '../_lib/db';
-import { hashPassword, signToken } from '../_lib/auth';
+import { ensureSchema, json, readBody, sql } from '../_lib/db.js';
+import { hashPassword, signToken } from '../_lib/auth.js';
 
 function slugify(s: string): string {
   return (s || '')

@@ -1,5 +1,5 @@
-import { ensureSchema, json, readBody, sql } from './_lib/db';
-import { authUser } from './_lib/auth';
+import { ensureSchema, json, readBody, sql } from './_lib/db.js';
+import { authUser } from './_lib/auth.js';
 import { del } from '@vercel/blob';
 
 const GRADES = ['first', 'second', 'third'];

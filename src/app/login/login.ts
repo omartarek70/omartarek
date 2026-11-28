@@ -3,10 +3,11 @@ import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angul
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../auth.service';
+import { GoogleButton } from '../google-button';
 
 @Component({
   selector: 'app-login',
-  imports: [CommonModule, FormsModule, ReactiveFormsModule],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, GoogleButton],
   templateUrl: './login.html',
   styleUrl: './login.css',
 })
@@ -28,11 +29,6 @@ export class Login {
 
   submitData() {
     const tenantSlug = this.auth.tenantSlug;
-    if (!tenantSlug) {
-      alert('Open your teacher\'s link or enter their platform code first.');
-      this._Router.navigate(['/']);
-      return;
-    }
     const payload = {
       tenantSlug,
       identifier: this.loginform.value.username,
@@ -48,6 +44,17 @@ export class Login {
       },
       error: () => {
         alert('Login failed');
+      },
+    });
+  }
+
+  onGoogle(credential: string) {
+    this.auth.googleLogin({ credential, intent: 'login' }).subscribe({
+      next: (r: any) => {
+        this._Router.navigate([r?.user?.role === 'teacher' ? '/dashboard' : '/home']);
+      },
+      error: (err: any) => {
+        alert(err?.error?.error || 'Google sign-in failed. Please try again.');
       },
     });
   }

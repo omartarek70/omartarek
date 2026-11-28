@@ -98,6 +98,10 @@ export class AuthService {
     return this.http.post('/api/auth/login', payload).pipe(tap((r: any) => this.setSession(r)));
   }
 
+  googleLogin(payload: any): Observable<any> {
+    return this.http.post('/api/auth/google', payload).pipe(tap((r: any) => this.setSession(r)));
+  }
+
   logout() {
     const slug = this.tenantSlug;
     this.clearSession();

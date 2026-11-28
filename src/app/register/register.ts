@@ -3,11 +3,12 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../auth.service';
+import { GoogleButton } from '../google-button';
 
 @Component({
   selector: 'app-register',
   standalone: true,
-  imports: [ReactiveFormsModule, CommonModule, RouterModule],
+  imports: [ReactiveFormsModule, CommonModule, RouterModule, GoogleButton],
   templateUrl: './register.html',
   styleUrls: ['./register.css'],
 })
@@ -79,6 +80,24 @@ export class Register {
       error: (err: any) => {
         this.isSubmitting = false;
         this.serverError = err?.error?.error || 'Registration failed. Please try again.';
+      },
+    });
+  }
+
+  onGoogle(credential: string) {
+    this.serverError = null;
+    const tenantSlug = (this.registerForm.get('teacherCode')?.value || '')
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9-]/g, '');
+    if (!tenantSlug) {
+      this.serverError = "Enter your teacher's platform code first.";
+      return;
+    }
+    this.auth.googleLogin({ credential, intent: 'student', tenantSlug }).subscribe({
+      next: () => this._Router.navigate(['/home']),
+      error: (err: any) => {
+        this.serverError = err?.error?.error || 'Google sign-in failed. Please try again.';
       },
     });
   }

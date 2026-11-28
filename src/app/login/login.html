@@ -14,6 +14,8 @@
     
             <button type="button" (click)="goRegister()">Register</button>
 
+            <app-google-button intent="login" (credential)="onGoogle($event)"></app-google-button>
+
         </form>
     </div>
 </div>

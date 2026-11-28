@@ -15,6 +15,7 @@
     --accent-2: #3b5ea8;
     --success: #198754;
     --danger: #dc3545;
+    --gold: #b8860b;
 }
 
 body {
@@ -92,4 +93,56 @@ app-book, app-fbook, app-sbook, app-tbook, app-contact, app-login, app-register,
 app-role-choice, app-get-started, app-tenant-page, app-dashboard, app-dashboard-lessons,
 app-dashboard-bookings, app-dashboard-students, app-dashboard-messages {
     display: block;
+}
+
+/* Dashboard tables: styled in the original design language, readable on desktop and phone */
+.table-dark-soft {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+.table-dark-soft th {
+    text-align: left;
+    padding: 11px 12px;
+    background: var(--bg-soft);
+    color: var(--accent);
+    font-weight: 700;
+    border-bottom: 2px solid var(--card-border);
+    white-space: nowrap;
+}
+.table-dark-soft td {
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--card-border);
+    vertical-align: middle;
+}
+.table-dark-soft tbody tr:hover {
+    background: var(--bg-soft);
+}
+
+@media (max-width: 768px) {
+    .table-dark-soft thead { display: none; }
+    .table-dark-soft,
+    .table-dark-soft tbody,
+    .table-dark-soft tr,
+    .table-dark-soft td { display: block; width: 100%; }
+    .table-dark-soft tr { padding: 8px 0; }
+    .table-dark-soft tr:hover { background: transparent; }
+    .table-dark-soft td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        padding: 6px 0;
+        border-bottom: none;
+        text-align: right;
+    }
+    .table-dark-soft td::before {
+        content: attr(data-label);
+        font-weight: 700;
+        color: var(--accent);
+        text-align: left;
+        flex-shrink: 0;
+    }
+    .table-dark-soft td.notes-cell { max-width: none; white-space: normal; }
+    .table-dark-soft td.actions-cell { white-space: normal; }
 }

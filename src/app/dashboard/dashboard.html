@@ -53,9 +53,9 @@
         <thead><tr><th>Student</th><th>Year</th><th>Status</th></tr></thead>
         <tbody>
           <tr *ngFor="let b of recentBookings">
-            <td>{{ b.student_name }}</td>
-            <td>{{ gradeLabel(b.grade) }}</td>
-            <td><span class="badge-status badge-{{ b.status }}">{{ b.status }}</span></td>
+            <td data-label="Student">{{ b.student_name }}</td>
+            <td data-label="Year">{{ gradeLabel(b.grade) }}</td>
+            <td data-label="Status"><span class="badge-status badge-{{ b.status }}">{{ b.status }}</span></td>
           </tr>
         </tbody>
       </table>

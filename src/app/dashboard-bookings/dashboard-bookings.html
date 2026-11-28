@@ -27,19 +27,19 @@
       </thead>
       <tbody>
         <tr *ngFor="let b of filtered; trackBy: trackById">
-          <td>
+          <td data-label="Student">
             <div class="student-cell">
               <span>{{ b.student_name }}</span>
               <small>{{ b.student_email }}</small>
             </div>
           </td>
-          <td>{{ gradeLabel(b.grade) }}</td>
-          <td>{{ b.subject || '-' }}</td>
-          <td>{{ b.payment_method || '-' }}</td>
-          <td class="notes-cell">{{ b.notes || '-' }}</td>
-          <td><span class="badge-status badge-{{ b.status }}">{{ b.status }}</span></td>
-          <td>{{ b.created_at | date: 'mediumDate' }}</td>
-          <td class="actions-cell">
+          <td data-label="Year">{{ gradeLabel(b.grade) }}</td>
+          <td data-label="Subject">{{ b.subject || '-' }}</td>
+          <td data-label="Payment">{{ b.payment_method || '-' }}</td>
+          <td class="notes-cell" data-label="Notes">{{ b.notes || '-' }}</td>
+          <td data-label="Status"><span class="badge-status badge-{{ b.status }}">{{ b.status }}</span></td>
+          <td data-label="Booked">{{ b.created_at | date: 'mediumDate' }}</td>
+          <td class="actions-cell" data-label="Actions">
             <button class="btn-ghost btn-sm" *ngIf="b.status === 'pending'" (click)="setStatus(b, 'confirmed')">Confirm</button>
             <button class="btn-ghost btn-sm" *ngIf="b.status === 'confirmed'" (click)="setStatus(b, 'completed')">Complete</button>
             <button class="btn-ghost btn-sm danger" *ngIf="b.status === 'pending' || b.status === 'confirmed'" (click)="setStatus(b, 'cancelled')">Cancel</button>

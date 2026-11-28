@@ -86,3 +86,10 @@ body {
     background-clip: unset !important;
     color: var(--accent) !important;
 }
+
+app-nav, app-footer, router-outlet, app-home, app-frist, app-second, app-third,
+app-book, app-fbook, app-sbook, app-tbook, app-contact, app-login, app-register,
+app-role-choice, app-get-started, app-tenant-page, app-dashboard, app-dashboard-lessons,
+app-dashboard-bookings, app-dashboard-students, app-dashboard-messages {
+    display: block;
+}

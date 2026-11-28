@@ -32,7 +32,7 @@ export class RoleChoice {
     this.slugError = null;
     const slug = this.extractSlug(this.slugControl.value || '');
     if (!slug) {
-      this.slugError = 'Enter your teacher\'s platform link or code';
+      this.slugError = 'Enter your teacher\'s code first · اكتب كود المدرس الأول';
       return;
     }
     this.checking = true;
@@ -44,7 +44,7 @@ export class RoleChoice {
       },
       error: () => {
         this.checking = false;
-        this.slugError = 'We could not find that platform. Check the link with your teacher.';
+        this.slugError = 'We could not find that platform. Check the code with your teacher. · الكود ده مش موجود، اتأكد من مدرسك';
       },
     });
   }

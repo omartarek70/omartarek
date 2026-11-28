@@ -1,150 +1,104 @@
 .landing {
-  min-height: 100vh;
-  background:
-    radial-gradient(800px 400px at 85% -10%, rgba(19, 54, 123, 0.08), transparent 60%),
-    radial-gradient(700px 380px at 5% 10%, rgba(19, 54, 123, 0.06), transparent 60%),
-    var(--bg);
-  padding-bottom: 60px;
-}
-
-.landing-nav {
-  max-width: 1100px;
+  max-width: 640px;
   margin: 0 auto;
-  padding: 22px 20px;
-  display: flex;
-  align-items: center;
-}
-
-.brand {
-  font-size: 1.25rem;
-  font-weight: 700;
-}
-
-.brand i {
-  color: var(--accent-2);
-  margin-right: 8px;
+  padding: 48px 20px 64px;
 }
 
 .hero {
   text-align: center;
-  max-width: 760px;
-  margin: 40px auto 48px;
-  padding: 0 20px;
+  margin-bottom: 32px;
+}
+
+.brand {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 1.05rem;
 }
 
 .hero h1 {
-  font-size: 2.6rem;
-  font-weight: 700;
-  background: none;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  margin-top: 14px;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text);
 }
 
 .hero .lead {
   color: var(--muted);
-  margin-top: 16px;
-  font-size: 1.05rem;
-  line-height: 1.7;
+  font-size: 1.15rem;
+  margin-top: 4px;
 }
 
 .choices {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 24px;
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
 .choice-card {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  display: block;
+  text-align: center;
+  padding: 32px 24px;
+  text-decoration: none;
+  color: inherit;
 }
 
-.choice-card h2 {
-  font-size: 1.35rem;
-}
-
-.choice-card p {
-  color: var(--muted);
-  font-size: 0.92rem;
-  line-height: 1.6;
-}
-
-.choice-card ul {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-size: 0.88rem;
-  color: var(--muted);
-}
-
-.choice-card ul i {
-  color: var(--success);
-  margin-right: 8px;
-}
-
-.choice-card .btn-accent {
-  align-self: flex-start;
-  margin-top: auto;
-}
-
-.free-tag {
-  font-size: 0.75rem;
-  color: var(--gold);
+a.choice-card:hover {
+  color: inherit;
+  border-color: var(--accent);
+  box-shadow: 0 8px 24px rgba(19, 54, 123, 0.12);
 }
 
 .icon-wrap {
-  width: 56px;
-  height: 56px;
-  border-radius: 16px;
-  display: flex;
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.5rem;
-}
-
-.icon-wrap.teacher {
-  background: rgba(19, 54, 123, 0.12);
-  color: var(--accent);
-}
-
-.icon-wrap.student {
+  font-size: 1.8rem;
+  margin-bottom: 14px;
   background: rgba(19, 54, 123, 0.08);
-  color: var(--accent-2);
-}
-
-.features {
-  max-width: 1000px;
-  margin: 64px auto 0;
-  padding: 0 20px;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 20px;
-  text-align: center;
-}
-
-.feature i {
-  font-size: 1.6rem;
   color: var(--accent);
-  margin-bottom: 10px;
 }
 
-.feature h3 {
-  font-size: 1rem;
-  margin-bottom: 6px;
+.choice-card h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 2px;
 }
 
-.feature p {
+.choice-card .ar {
+  color: var(--accent);
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.choice-hint {
+  display: block;
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 0.92rem;
 }
 
-@media (max-width: 640px) {
-  .hero h1 { font-size: 1.9rem; }
+.choice-card .form-label {
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.choice-card .form-control {
+  text-align: center;
+  padding: 12px;
+  font-size: 1rem;
+}
+
+.join-btn {
+  width: 100%;
+  padding: 13px;
+  font-size: 1.05rem;
+}
+
+@media (max-width: 480px) {
+  .landing { padding: 36px 16px 48px; }
+  .hero h1 { font-size: 1.7rem; }
 }

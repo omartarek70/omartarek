@@ -27,14 +27,16 @@ export class AuthService {
 
   constructor(private http: HttpClient, private router: Router) {
     if (this.token) {
-      this.http.get<{ user: SessionUser; tenant: Tenant }>('/api/me').subscribe({
+      this.http.get<{ user: SessionUser; tenant: Tenant }>('/api/me', this.authOpts()).subscribe({
         next: (r) => {
           this.user$.next(r.user);
           this.tenant$.next(r.tenant);
           this.ready$.next(true);
         },
-        error: () => {
-          this.clearSession();
+        error: (err) => {
+          if (err?.status === 401 || err?.status === 403) {
+            this.clearSession();
+          }
           this.ready$.next(true);
         },
       });

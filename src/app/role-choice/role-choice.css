@@ -102,3 +102,20 @@ a.choice-card:hover {
   .landing { padding: 36px 16px 48px; }
   .hero h1 { font-size: 1.7rem; }
 }
+
+.login-row {
+  text-align: center;
+  margin-top: 28px;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+.login-row a {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.login-row a:hover {
+  text-decoration: underline;
+}

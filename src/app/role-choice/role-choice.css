@@ -111,8 +111,11 @@ a.choice-card:hover {
 }
 
 .login-row a {
+  display: block;
+  margin-top: 6px;
   color: var(--accent);
   font-weight: 700;
+  font-size: 1.08rem;
   text-decoration: none;
 }
 

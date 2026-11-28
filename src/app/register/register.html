@@ -53,6 +53,7 @@
       </div>
 
       <button type="submit" [disabled]="isSubmitting">{{ isSubmitting ? 'Registering...' : 'Register' }}</button>
+      <app-google-button intent="student" (credential)="onGoogle($event)"></app-google-button>
       <div class="server-error" *ngIf="serverError">{{ serverError }}</div>
     </form>
 

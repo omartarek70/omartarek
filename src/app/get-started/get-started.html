@@ -41,6 +41,8 @@
       <button type="submit" [disabled]="submitting">
         {{ submitting ? 'Creating...' : 'Create my platform' }}
       </button>
+
+      <app-google-button intent="teacher" (credential)="onGoogle($event)"></app-google-button>
     </form>
 
     <p class="alt-row">Already have a platform? <a routerLink="/login">Log in</a></p>

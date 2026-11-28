@@ -3,10 +3,11 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { Router, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../auth.service';
+import { GoogleButton } from '../google-button';
 
 @Component({
   selector: 'app-get-started',
-  imports: [CommonModule, ReactiveFormsModule, RouterLink],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink, GoogleButton],
   templateUrl: './get-started.html',
   styleUrl: './get-started.css',
 })
@@ -52,5 +53,16 @@ export class GetStarted {
           this.serverError = err?.error?.error || 'Registration failed. Please try again.';
         },
       });
+  }
+
+  onGoogle(credential: string) {
+    this.serverError = null;
+    const platformName = (this.form.get('platformName')?.value || '').trim() || undefined;
+    this.auth.googleLogin({ credential, intent: 'teacher', platformName }).subscribe({
+      next: () => this.router.navigate(['/dashboard']),
+      error: (err: any) => {
+        this.serverError = err?.error?.error || 'Google sign-in failed. Please try again.';
+      },
+    });
   }
 }

@@ -19,7 +19,7 @@ export class Login {
   constructor(private auth: AuthService, private _Router: Router) {}
 
   goRegister() {
-    this._Router.navigate(['/register']);
+    this._Router.navigate(['/']);
   }
 
   submitData() {

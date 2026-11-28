@@ -24,7 +24,11 @@ export class Register {
   isSubmitting = false;
   serverError: string | null = null;
 
-  constructor(private auth: AuthService, private _Router: Router) {}
+  constructor(private auth: AuthService, private _Router: Router) {
+    if (!this.auth.tenantSlug) {
+      this._Router.navigate(['/']);
+    }
+  }
 
   markAllTouched() {
     Object.keys(this.registerForm.controls).forEach((key) => {

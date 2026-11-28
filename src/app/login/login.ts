@@ -16,10 +16,14 @@ export class Login {
     password: new FormControl(),
   });
 
-  constructor(private auth: AuthService, private _Router: Router) {}
+  constructor(private auth: AuthService, private _Router: Router) {
+    if (this.auth.isLoggedIn) {
+      this._Router.navigate([this.auth.role === 'teacher' ? '/dashboard' : '/home']);
+    }
+  }
 
   goRegister() {
-    this._Router.navigate(['/']);
+    this._Router.navigate(['/choose-role']);
   }
 
   submitData() {

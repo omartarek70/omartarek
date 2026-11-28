@@ -21,7 +21,7 @@ import { DashboardStudents } from './dashboard-students/dashboard-students';
 import { DashboardMessages } from './dashboard-messages/dashboard-messages';
 
 export const routes: Routes = [
-  { path: '', component: RoleChoice },
+  { path: '', component: Login },
   { path: 'get-started', component: GetStarted },
   { path: 't/:slug', component: TenantPage },
   { path: 'home', component: Home, canActivate: [studentGuard] },
@@ -39,6 +39,7 @@ export const routes: Routes = [
   { path: 'dashboard/students', component: DashboardStudents, canActivate: [teacherGuard] },
   { path: 'dashboard/messages', component: DashboardMessages, canActivate: [teacherGuard] },
   { path: 'login', component: Login },
+  { path: 'choose-role', component: RoleChoice },
   { path: 'register', component: Register },
   { path: '**', redirectTo: '' },
 ];

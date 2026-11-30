@@ -23,6 +23,9 @@ export class Dashboard implements OnInit {
   loading = true;
   contact = { email: '', phone: '', address: '' };
   contactMsg = '';
+  pw = { current: '', next: '' };
+  pwMsg = '';
+  pwSaving = false;
 
   constructor(public auth: AuthService) {}
 
@@ -46,6 +49,31 @@ export class Dashboard implements OnInit {
     this.auth.updateContact(this.contact).subscribe({
       next: () => (this.contactMsg = 'Saved. Your footer now shows these details.'),
       error: () => (this.contactMsg = 'Could not save. Try again.'),
+    });
+  }
+
+  savePassword() {
+    if (this.pwSaving) return;
+    this.pwMsg = '';
+    if (!this.pw.current) {
+      this.pwMsg = 'Enter your current password.';
+      return;
+    }
+    if ((this.pw.next || '').length < 6) {
+      this.pwMsg = 'New password must be at least 6 characters.';
+      return;
+    }
+    this.pwSaving = true;
+    this.auth.changePassword(this.pw.current, this.pw.next).subscribe({
+      next: () => {
+        this.pwSaving = false;
+        this.pw = { current: '', next: '' };
+        this.pwMsg = 'Password changed. Use the new one next time you log in.';
+      },
+      error: (err: any) => {
+        this.pwSaving = false;
+        this.pwMsg = err?.error?.error || 'Could not change the password. Try again.';
+      },
     });
   }
 

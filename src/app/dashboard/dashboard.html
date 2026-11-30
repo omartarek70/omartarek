@@ -28,6 +28,19 @@
     <small *ngIf="contactMsg">{{ contactMsg }}</small>
   </div>
 
+  <div class="card-panel contact-box">
+    <h3>Change my password</h3>
+    <p>The password you use to log in to your dashboard.</p>
+    <div class="contact-row">
+      <input type="password" [(ngModel)]="pw.current" placeholder="Current password" autocomplete="current-password" />
+      <input type="password" [(ngModel)]="pw.next" placeholder="New password (6+ characters)" autocomplete="new-password" />
+      <button type="button" class="btn-ghost btn-sm" (click)="savePassword()" [disabled]="pwSaving">
+        {{ pwSaving ? 'Saving...' : 'Save' }}
+      </button>
+    </div>
+    <small *ngIf="pwMsg">{{ pwMsg }}</small>
+  </div>
+
   <div class="stat-grid" *ngIf="!loading">
     <div class="stat-card card-panel">
       <i class="fas fa-user-graduate"></i>

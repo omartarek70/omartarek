@@ -20,6 +20,8 @@ export default async function handler(req: any, res: any) {
     const username = String(body.username || '').trim();
     const password = String(body.password || '');
     const platformName = String(body.platformName || '').trim();
+    const phone = String(body.phone || '').trim().slice(0, 40);
+    const address = String(body.address || '').trim().slice(0, 160);
     let slug = slugify(body.slug || platformName);
 
     if (!name || !email || !username || !password || !platformName) {
@@ -38,7 +40,7 @@ export default async function handler(req: any, res: any) {
       slug = `${base}-${i++}`;
     }
 
-    const tenants = await q`INSERT INTO tenants (slug, name) VALUES (${slug}, ${platformName}) RETURNING id, slug, name, plan`;
+    const tenants = await q`INSERT INTO tenants (slug, name, contact_email, contact_phone, contact_address) VALUES (${slug}, ${platformName}, ${email}, ${phone}, ${address}) RETURNING id, slug, name, plan`;
     const tenant = tenants[0];
     try {
       const users = await q`INSERT INTO users (tenant_id, name, email, username, password_hash, role)

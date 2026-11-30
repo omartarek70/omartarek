@@ -10,6 +10,7 @@ export class GradePageBase implements OnInit {
   activeKind: string | null = null;
   lessons: any[] = [];
   loading = false;
+  loadError = false;
 
   constructor(public auth: AuthService) {}
 
@@ -19,12 +20,13 @@ export class GradePageBase implements OnInit {
     this.activeKind = kind;
     this.loading = true;
     this.lessons = [];
+    this.loadError = false;
     this.auth.getLessons(this.grade, kind).subscribe({
       next: (r: any) => {
         this.lessons = r.lessons || [];
         this.loading = false;
       },
-      error: () => (this.loading = false),
+      error: () => { this.loading = false; this.loadError = true; },
     });
   }
 

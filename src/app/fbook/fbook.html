@@ -1,24 +1,20 @@
 <div class="boooking">
 
-
-    <form class="container" [formGroup]="bookingdata" >
+    <form class="container" [formGroup]="bookingdata" (submit)="$event.preventDefault()">
         <div class="booking-form w-50 m-auto shadow pt-5 pb-5 ps-2 pe-2">
             <h1 class="text-center mb-3">Booking First secondary</h1>
 
             <label for="studentName">Student Name:</label>
-            <input type="text" name="studentName" id="studentName" class="form-control" formControlName="studentName">
-            <div class="alert alert-danger d-none" role="alert" id="alert">
-                Please Start With Capital Letter
-            </div>
+            <input type="text" name="studentName" id="studentName" class="form-control" formControlName="studentName" readonly>
 
             <label for="subject">Subject:</label>
-            <input type="text" name="subject" id="subject" class="form-control" formControlName="subject">
-
-            <label for="fee">Course Fee:</label>
-            <input type="number" name="fee" id="fee" class="form-control" formControlName="fee">
+            <input type="text" name="subject" id="subject" class="form-control" formControlName="subject" placeholder="What do you want to book?">
+            <div class="text-danger small" *ngIf="bookingdata.get('subject')?.touched && bookingdata.get('subject')?.invalid">
+                Write the subject you want to book.
+            </div>
 
             <label for="notes">Notes / Description:</label>
-            <textarea name="notes" id="notes" class="form-control" formControlName="notes"></textarea>
+            <textarea name="notes" id="notes" class="form-control" formControlName="notes" placeholder="Anything your teacher should know (optional)"></textarea>
 
             <label for="paymentMethod">Payment Method:</label>
             <select id="paymentMethod" class="form-control" formControlName="paymentMethod">
@@ -27,51 +23,57 @@
                 <option value="vodafone">Vodafone Cash</option>
                 <option value="instapay">Instapay</option>
             </select>
+            <div class="text-danger small" *ngIf="bookingdata.get('paymentMethod')?.touched && bookingdata.get('paymentMethod')?.invalid">
+                Choose how you will pay before booking.
+            </div>
 
-            <button class="btn btn-outline-success mt-3" id="add" (click)="SubmitData()">Book Course</button>
-            <button class="btn btn-outline-success mt-3" id="clearBtn" (click)="clearForm()">Clear</button>
+            <div class="alert alert-success mt-3" role="alert" *ngIf="successMsg">{{ successMsg }}</div>
+            <div class="alert alert-danger mt-3" role="alert" *ngIf="errorMsg">{{ errorMsg }}</div>
+
+            <button type="button" class="btn btn-outline-success mt-3" id="add" (click)="SubmitData()" [disabled]="submitting">
+                {{ submitting ? 'Sending booking...' : 'Book Course' }}
+            </button>
+            <button type="button" class="btn btn-outline-success mt-3" id="clearBtn" (click)="clearForm()" [disabled]="submitting">Clear</button>
         </div>
 
-
         <input type="search" name="search" id="search" class="form-control w-25 m-auto mt-4 mb-4"
-            placeholder="Search bookings..."  [formControl]="searchControl" >
+            placeholder="Search bookings..." [formControl]="searchControl">
 
+        <div class="text-center mt-4" *ngIf="loadError">
+            <p class="text-danger mb-2">Could not load your bookings.</p>
+            <button type="button" class="btn btn-outline-primary btn-sm" (click)="load()">Try again</button>
+        </div>
 
-        <table class="table container text-center" *ngIf="bookingsdata.length > 0"   >
+        <p class="text-center mt-4" *ngIf="loadingBookings">Loading your bookings...</p>
+
+        <table class="table container text-center" *ngIf="filteredBookings.length > 0">
             <thead>
                 <tr>
                     <th>Index</th>
-                    <th>Student Name</th>
                     <th>Subject</th>
-                    <th>Fee</th>
                     <th>Notes</th>
                     <th>Payment Method</th>
-                    <th>Update</th>
-                    <th>Delete</th>
+                    <th>Status</th>
+                    <th>Cancel</th>
                 </tr>
             </thead>
             <tbody id="data">
-                <tr *ngFor="let item of bookingsdata; let i = index">
+                <tr *ngFor="let item of filteredBookings; let i = index">
                     <td>{{ i + 1 }}</td>
-                    <td>{{ item.studentName }}</td>
                     <td>{{ item.subject }}</td>
-                    <td>{{ item.fee }}</td>
                     <td>{{ item.notes }}</td>
                     <td>{{ item.paymentMethod }}</td>
-
+                    <td>{{ item.status | titlecase }}</td>
                     <td>
-                        <button class="btn btn btn-outline-warning btn-sm" (click)="EditRow(i)">Update</button>
+                        <button type="button" class="btn btn-outline-danger btn-sm" (click)="CancelBooking(item)">Cancel</button>
                     </td>
-                    <td>
-                        <button class="btn btn btn-outline-danger btn-sm" (click)="DeleteRow(i)">Delete</button>
-                    </td>
-
                 </tr>
             </tbody>
-
-
         </table>
-    </form>
 
+        <p class="text-center mt-4" *ngIf="!loadError && !loadingBookings && filteredBookings.length === 0">
+            No bookings yet. Book a course above.
+        </p>
+    </form>
 
 </div>

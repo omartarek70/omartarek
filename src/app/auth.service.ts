@@ -108,6 +108,10 @@ export class AuthService {
     this.router.navigate(slug ? ['/t', slug] : ['/']);
   }
 
+  updateContact(payload: any): Observable<any> {
+    return this.http.patch('/api/tenant', payload, this.authOpts());
+  }
+
   lookupTenant(slug: string): Observable<any> {
     return this.http.get('/api/tenant', { params: { slug } });
   }

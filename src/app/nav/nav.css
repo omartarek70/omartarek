@@ -307,3 +307,50 @@
     text-overflow: ellipsis;
 }
 .navbar-brand .text-icon { font-size: clamp(1.4rem, 4vw, 50px); }
+
+
+/* Notification bell */
+.bell-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: #13367b;
+    background: #eef2fb;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.bell-link:hover {
+    background: #dfe7f8;
+    color: #13367b;
+}
+
+.bell-link i {
+    font-size: 17px;
+}
+
+.bell-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+    border-radius: 10px;
+    background: #dc2626;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 19px;
+    text-align: center;
+}
+
+@media (max-width: 991.98px) {
+    .bell-link {
+        margin: 10px 0;
+    }
+}

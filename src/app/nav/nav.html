@@ -26,6 +26,10 @@
                 <a class="nav-item nav-link" routerLink="/register" routerLinkActive="active">Register</a>
                 <a class="nav-item nav-link" routerLink="/login" routerLinkActive="active">Login</a>
             </div>
+            <a *ngIf="login" routerLink="/notifications" class="bell-link ms-lg-3" title="Notifications" aria-label="Notifications">
+                <i class="fas fa-bell"></i>
+                <span class="bell-badge" *ngIf="unread > 0">{{ unread > 9 ? '9+' : unread }}</span>
+            </a>
             <a routerLink="book" class="btn bttnn rounded-pill py-2 px-4 ms-lg-4" *ngIf="login && !isTeacher">Book Now</a>
             <button class="btn btn-outline-danger ms-3" (click)="logout()" *ngIf="login">Logout</button>
         </div>

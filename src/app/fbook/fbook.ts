@@ -31,6 +31,11 @@ export class BookingPageBase implements OnInit {
     this.bookingdata.patchValue({ studentName: this.auth.user?.name || '' });
   }
 
+  paymentLabel(value: string): string {
+    const labels: Record<string, string> = { visa: 'Visa', vodafone: 'Vodafone Cash', instapay: 'Instapay' };
+    return labels[value] || value || '-';
+  }
+
   get filteredBookings(): any[] {
     const term = String(this.searchControl.value || '').trim().toLowerCase();
     if (!term) return this.bookingsdata;

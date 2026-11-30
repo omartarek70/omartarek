@@ -46,7 +46,8 @@
 
         <p class="text-center mt-4" *ngIf="loadingBookings">Loading your bookings...</p>
 
-        <table class="table container text-center" *ngIf="filteredBookings.length > 0">
+        <div class="table-responsive" *ngIf="filteredBookings.length > 0">
+        <table class="table container text-center">
             <thead>
                 <tr>
                     <th>Index</th>
@@ -59,17 +60,18 @@
             </thead>
             <tbody id="data">
                 <tr *ngFor="let item of filteredBookings; let i = index">
-                    <td>{{ i + 1 }}</td>
-                    <td>{{ item.subject }}</td>
-                    <td>{{ item.notes }}</td>
-                    <td>{{ item.paymentMethod }}</td>
-                    <td>{{ item.status | titlecase }}</td>
-                    <td>
+                    <td data-label="Index">{{ i + 1 }}</td>
+                    <td data-label="Subject">{{ item.subject }}</td>
+                    <td data-label="Notes">{{ item.notes }}</td>
+                    <td data-label="Payment">{{ paymentLabel(item.paymentMethod) }}</td>
+                    <td data-label="Status">{{ item.status | titlecase }}</td>
+                    <td data-label="Cancel">
                         <button type="button" class="btn btn-outline-danger btn-sm" (click)="CancelBooking(item)">Cancel</button>
                     </td>
                 </tr>
             </tbody>
         </table>
+        </div>
 
         <p class="text-center mt-4" *ngIf="!loadError && !loadingBookings && filteredBookings.length === 0">
             No bookings yet. Book a course above.

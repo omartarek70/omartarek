@@ -248,3 +248,40 @@
         max-width: 72vw;
     }
 }
+
+
+/* Active/tapped link: white text so it stays readable on the blue highlight */
+.navbar-light .navbar-nav .nav-link.active,
+.navbar-light .navbar-nav .nav-link.active:hover {
+    color: #fff !important;
+}
+@media (max-width: 991.98px) {
+    .navbar-light .navbar-nav .nav-link.active,
+    .navbar-light .navbar-nav .nav-link.active:hover {
+        color: #fff !important;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+}
+
+/* Touch / mobile: no movement on press or sticky hover; menu closes cleanly */
+@media (max-width: 991.98px), (hover: none) {
+    .navbar-light .navbar-nav .nav-link,
+    .navbar-light .navbar-nav .nav-link:hover,
+    .navbar-light .navbar-nav .nav-link:active,
+    .navbar-light .navbar-nav .nav-link:focus {
+        transform: none !important;
+        transition: none !important;
+    }
+    .navbar-light .navbar-nav .nav-link::after {
+        display: none;
+    }
+    .navbar-light .navbar-nav .nav-link:active,
+    .navbar-light .navbar-nav .nav-link:focus {
+        color: #fff !important;
+        background-color: #13367B;
+    }
+    .navbar-collapse.collapsing {
+        transition: none !important;
+    }
+}

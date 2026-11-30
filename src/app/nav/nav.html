@@ -16,7 +16,7 @@
                 <a routerLink="contact" class="nav-item nav-link" routerLinkActive="active">Contact</a>
             </div>
             <div class="navbar-nav ms-auto py-0" *ngIf="login && isTeacher">
-                <a routerLink="dashboard" class="nav-item nav-link" routerLinkActive="active">Dashboard</a>
+                <a routerLink="dashboard" class="nav-item nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Dashboard</a>
                 <a routerLink="dashboard/lessons" class="nav-item nav-link" routerLinkActive="active">Lessons</a>
                 <a routerLink="dashboard/bookings" class="nav-item nav-link" routerLinkActive="active">Bookings</a>
                 <a routerLink="dashboard/students" class="nav-item nav-link" routerLinkActive="active">Students</a>

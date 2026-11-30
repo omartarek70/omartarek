@@ -1,0 +1,35 @@
+<div class="notifications-page">
+  <div class="container py-4">
+    <a [routerLink]="backLink" class="back-link">
+      <i class="fas fa-arrow-left"></i> Back
+    </a>
+
+    <div class="head-row">
+      <h2 class="page-heading">Notifications</h2>
+      <button type="button" class="mark-all" *ngIf="unreadCount > 0" (click)="markAll()">
+        Mark all as read
+      </button>
+    </div>
+
+    <p class="state" *ngIf="loading"><i class="fas fa-circle-notch fa-spin"></i> Loading...</p>
+
+    <p class="state" *ngIf="!loading && loadError">
+      Could not load your notifications.
+      <a (click)="load()" class="retry">Try again</a>
+    </p>
+
+    <div class="list" *ngIf="!loading && !loadError">
+      <div class="item" [class.unread]="!n.read_at" *ngFor="let n of items; trackBy: trackById" (click)="open(n)">
+        <div class="dot" *ngIf="!n.read_at"></div>
+        <div class="item-body">
+          <p class="item-title">{{ n.title }}</p>
+          <p class="item-text" *ngIf="n.body">{{ n.body }}</p>
+          <p class="item-time">{{ n.created_at | date: 'medium' }}</p>
+        </div>
+        <a *ngIf="n.link" [routerLink]="n.link" class="item-link" (click)="open(n)">Open</a>
+      </div>
+
+      <p class="state" *ngIf="items.length === 0">No notifications yet. When your teacher confirms a booking or adds a lesson, it shows up here.</p>
+    </div>
+  </div>
+</div>

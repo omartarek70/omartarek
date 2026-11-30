@@ -1,0 +1,131 @@
+.notifications-page {
+  background: #f7f9fc;
+  min-height: 70vh;
+  padding-top: 18px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  color: #13367b;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.page-heading {
+  font-size: 28px;
+  font-weight: 700;
+  color: #13367b;
+  margin: 0;
+}
+
+.mark-all {
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  color: #13367b;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mark-all:hover {
+  background: #eef2fb;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 14px 16px;
+  cursor: pointer;
+}
+
+.item.unread {
+  border-color: #13367b;
+  box-shadow: 0 2px 10px rgba(19, 54, 123, 0.08);
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #dc2626;
+  margin-top: 7px;
+  flex: 0 0 auto;
+}
+
+.item-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.item-title {
+  margin: 0 0 2px;
+  font-weight: 700;
+  color: #13367b;
+  overflow-wrap: anywhere;
+}
+
+.item-text {
+  margin: 0 0 4px;
+  color: #334155;
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+
+.item-time {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.78rem;
+}
+
+.item-link {
+  flex: 0 0 auto;
+  align-self: center;
+  color: #13367b;
+  font-weight: 600;
+  text-decoration: underline;
+  font-size: 0.85rem;
+}
+
+.state {
+  text-align: center;
+  color: #334155;
+  padding: 18px 0;
+}
+
+.retry {
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .page-heading { font-size: 22px; }
+  .item { padding: 12px; }
+}

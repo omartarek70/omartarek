@@ -65,134 +65,71 @@
 
 
 
-<!-- ================== WHY LEARN ONLINE ================== -->
+<!-- ================== HOW IT WORKS ================== -->
 <section id="why-online">
   <div class="container">
-    <h1>Why Learn Online?</h1>
+    <h1>How it works</h1>
     <div class="divider"></div>
-    <p>
-      Online learning allows you to study anytime, anywhere, at your own pace. Access top-quality courses, gain new skills, and expand your career opportunities without the constraints of traditional classrooms.
-    </p>
-    <p>
-      Benefits include saving time and travel costs, personalized learning paths, interactive content, and a global community of learners. You can revisit lessons anytime and track your progress easily.
-    </p>
-    <p>
-      Embrace flexibility, improve your knowledge continuously, and prepare yourself for the future of work.
-    </p>
-    <p>Learn at your own pace with video lessons, notes and exams from your teacher.</p>
+    <p>Pick your year, study what your teacher posts, then book a session. Everything for your class stays in one place.</p>
+    <p>Every video, question, note and exam here is uploaded by your teacher{{ teacherName ? ' ' + teacherName : '' }}, so what you study matches what you take in class.</p>
   </div>
 </section>
 
-<!-- ================== PLATFORM FEATURES ================== -->
+<!-- ================== WHAT YOU GET ================== -->
 <section id="features">
   <div class="container">
-    <h1>Platform Features</h1>
+    <h1>What you get</h1>
     <div class="cards">
       <div class="feature-card">
-        <img src="assets/images/29.png" alt="Expert Instructors">
-        <h2>Expert Instructors</h2>
-        <p>Learn from industry professionals with years of experience. Instructors guide you step by step with practical examples.</p>
+        <i class="fas fa-circle-play fa-3x mb-2" style="color:#075985"></i>
+        <h2>Video lessons</h2>
+        <p>Watch your teacher explain each lesson, any time you need it again.</p>
       </div>
       <div class="feature-card">
-        <img src="assets/images/Low-Code-Platform-Features.jpg" alt="Flexible Schedule">
-        <h2>Flexible Schedule</h2>
-        <p>Study at your own pace with courses available 24/7 from any device. Perfect for working professionals or busy students.</p>
+        <i class="fas fa-circle-question fa-3x mb-2" style="color:#075985"></i>
+        <h2>Questions</h2>
+        <p>Practice questions for every lesson, posted by your teacher.</p>
       </div>
       <div class="feature-card">
-        <img src="assets/images/marketing-automation-platform.webp" alt="Certification">
-        <h2>Certification</h2>
-        <p>Earn certificates to showcase your achievements and boost your resume or portfolio.</p>
+        <i class="fas fa-file-lines fa-3x mb-2" style="color:#075985"></i>
+        <h2>Notes</h2>
+        <p>The lesson notes you need before the exam.</p>
       </div>
       <div class="feature-card">
-        <img src="assets/images/B2C-eCommerce.png" alt="Interactive Content">
-        <h2>Interactive Content</h2>
-        <p>Engaging videos, quizzes, and projects make learning active and memorable.</p>
-      </div>
-      <div class="feature-card">
-        <img src="assets/images/e5242e1d1811a019faceab89445e5a91.jpg" alt="Community Support">
-        <h2>Community Support</h2>
-        <p>Connect with peers worldwide, ask questions, and participate in discussions for collaborative learning.</p>
-      </div>
-      <div class="feature-card">
-        <img src="assets/images/43b69a274f2657dd2d5c22567a58c612.jpg" alt="Career Advancement">
-        <h2>Career Advancement</h2>
-        <p>Gain the skills that employers look for and get ready to advance in your career.</p>
-      </div>
-      <div class="feature-card">
-        <img src="assets/images/videoframe_10908.png" alt="Career Advancement">
-        <h2>Career Advancement</h2>
-        <p>Gain the skills that employers look for and get ready to advance in your career.</p>
-      </div>
-      <div class="feature-card">
-        <img src="assets/images/gettyimages-1015381964-612x612.jpg" alt="Career Advancement">
-        <h2>Career Advancement</h2>
-        <p>Gain the skills that employers look for and get ready to advance in your career.</p>
+        <i class="fas fa-clipboard-check fa-3x mb-2" style="color:#075985"></i>
+        <h2>Exams</h2>
+        <p>Review exams and get ready for the real thing.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================== STUDENT REVIEWS ================== -->
+<!-- ================== YOUR TEACHER ================== -->
 <section id="reviews">
   <div class="container">
-    <h1>What Our Students Say</h1>
+    <h1>Your teacher</h1>
+    <div class="divider"></div>
+    <p *ngIf="teacherName">You are studying with {{ teacherName }}.</p>
     <div class="cards">
-      <div class="review-card">
-        <img src="assets/images/43b69a274f2657dd2d5c22567a58c612.jpg" alt="Alice M.">
+      <div class="review-card" *ngIf="contact.email">
         <div>
-          <p>"The platform made learning convenient and enjoyable. I could study while managing my work schedule."</p>
-          <strong>– Alice M.</strong>
+          <p><i class="fas fa-envelope me-2"></i>Email</p>
+          <strong><a [href]="'mailto:' + contact.email">{{ contact.email }}</a></strong>
         </div>
       </div>
-      <div class="review-card">
-        <img src="assets/images/omar3.jpg" alt="John D.">
+      <div class="review-card" *ngIf="contact.phone">
         <div>
-          <p>"Amazing content and professional instructors. I learned skills that helped me get a promotion!"</p>
-          <strong>– John D.</strong>
+          <p><i class="fas fa-phone me-2"></i>Phone</p>
+          <strong><a [href]="'tel:' + contact.phone">{{ contact.phone }}</a></strong>
         </div>
       </div>
-      <div class="review-card">
-        <img src="assets/images/omar2.jpg" alt="Sarah K.">
+      <div class="review-card" *ngIf="contact.address">
         <div>
-          <p>"I love the flexibility and variety of courses. It’s perfect for anyone who wants to improve their skills online."</p>
-          <strong>– Sarah K.</strong>
-        </div>
-      </div>
-      <div class="review-card">
-        <img src="assets/images/b15ef59d2e4f9dcc9329f26942df05b5.jpg" alt="Mark T.">
-        <div>
-          <p>"The interactive lessons helped me understand complex topics easily. Highly recommended!"</p>
-          <strong>– Mark T.</strong>
-        </div>
-      </div>
-      <div class="review-card">
-        <img src="assets/images/5555555555555.jpg" alt="Linda F.">
-        <div>
-          <p>"Support from instructors and community is top-notch. I never felt stuck or lost."</p>
-          <strong>– Linda F.</strong>
-        </div>
-      </div>
-      <div class="review-card">
-        <img src="assets/images/5555555555555.jpg" alt="Linda F.">
-        <div>
-          <p>"Support from instructors and community is top-notch. I never felt stuck or lost."</p>
-          <strong>– Linda F.</strong>
-        </div>
-      </div>
-      <div class="review-card">
-        <img src="assets/images/4.jpg" alt="Linda F.">
-        <div>
-          <p>"Support from instructors and community is top-notch. I never felt stuck or lost."</p>
-          <strong>– Linda F.</strong>
-        </div>
-      </div>
-      <div class="review-card">
-        <img src="assets/images/ooo.jpg" alt="Linda F.">
-        <div>
-          <p>"Support from instructors and community is top-notch. I never felt stuck or lost."</p>
-          <strong>– Linda F.</strong>
+          <p><i class="fas fa-location-dot me-2"></i>Address</p>
+          <strong>{{ contact.address }}</strong>
         </div>
       </div>
     </div>
+    <p class="text-center mt-4"><a routerLink="/contact" class="btn btn-primary">Send your teacher a message</a></p>
   </div>
 </section>

@@ -19,7 +19,7 @@
                 <div class="card-body">
                     <h5 class="card-title">Video Explanation</h5>
                     <p class="card-text">Watch the lesson explanation video here.</p>
-                    <a (click)="show('video')" style="cursor:pointer" class="btn btn-primary">Watch Video</a>
+                    <a routerLink="/year/third/video" class="btn btn-primary">Watch Video</a>
                 </div>
             </div>
 
@@ -30,7 +30,7 @@
                 <div class="card-body">
                     <h5 class="card-title">Questions</h5>
                     <p class="card-text">View and answer lesson questions.</p>
-                    <a (click)="show('questions')" style="cursor:pointer" class="btn btn-primary">Go to Questions</a>
+                    <a routerLink="/year/third/questions" class="btn btn-primary">Go to Questions</a>
                 </div>
             </div>
 
@@ -41,7 +41,7 @@
                 <div class="card-body">
                     <h5 class="card-title">Notes</h5>
                     <p class="card-text">See important notes for the lesson.</p>
-                    <a (click)="show('notes')" style="cursor:pointer" class="btn btn-primary">View Notes</a>
+                    <a routerLink="/year/third/notes" class="btn btn-primary">View Notes</a>
                 </div>
             </div>
 
@@ -52,27 +52,11 @@
                 <div class="card-body">
                     <h5 class="card-title">Exams</h5>
                     <p class="card-text">Take or review your exams.</p>
-                    <a (click)="show('exams')" style="cursor:pointer" class="btn btn-primary">Go to Exams</a>
+                    <a routerLink="/year/third/exams" class="btn btn-primary">Go to Exams</a>
                 </div>
             </div>
 
         
-    <div class="container pb-5" *ngIf="activeKind">
-        <h3 class="text-center mb-4">{{ activeKind === 'video' ? 'Video Explanation' : (activeKind === 'questions' ? 'Questions' : (activeKind === 'notes' ? 'Notes' : (activeKind === 'exams' ? 'Exams' : (activeKind === 'evaluation' ? 'Student Evaluation' : 'Assignments')))) }}</h3>
-        <p class="text-center" *ngIf="loading">Loading...</p>
-        <div class="d-flex flex-wrap justify-content-center gap-4" *ngIf="!loading">
-            <div class="card" style="width: 18rem;" *ngFor="let l of lessons; trackBy: trackById">
-                <div class="card-body">
-                    <h5 class="card-title">{{ l.title }}</h5>
-                    <p class="card-text" *ngIf="l.description">{{ l.description }}</p>
-                    <video *ngIf="activeKind === 'video' && isVideoUrl(l.url)" controls playsinline [src]="l.url" style="width:100%"></video>
-                    <a *ngIf="l.url && !(activeKind === 'video' && isVideoUrl(l.url))" [href]="l.url" target="_blank" rel="noopener" class="btn btn-primary">Open</a>
-                </div>
-            </div>
-            <p class="text-center" *ngIf="lessons.length === 0 && !loadError">No content here yet. Check back soon.</p>
-            <p class="text-center" *ngIf="loadError">Could not load this content. <a (click)="show(activeKind!)" style="cursor:pointer;text-decoration:underline">Try again</a></p>
-        </div>
     </div>
-</div>
     </div>
 </div>

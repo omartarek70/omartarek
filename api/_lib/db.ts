@@ -59,6 +59,9 @@ export async function ensureSchema() {
     body TEXT NOT NULL,
     created_at TIMESTAMPTZ DEFAULT now()
   )`;
+  await q`ALTER TABLE tenants ADD COLUMN IF NOT EXISTS contact_email TEXT DEFAULT ''`;
+  await q`ALTER TABLE tenants ADD COLUMN IF NOT EXISTS contact_phone TEXT DEFAULT ''`;
+  await q`ALTER TABLE tenants ADD COLUMN IF NOT EXISTS contact_address TEXT DEFAULT ''`;
   initialized = true;
 }
 

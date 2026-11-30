@@ -10,17 +10,20 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
-  width: 100vw;
+  min-height: 100vh;
+  width: 100%;
   background: linear-gradient(-45deg, #0b0f3f, #1c2566, #4c2b9f, #8d34ce);
   background-size: 400% 400%;
   animation: gradientMove 12s ease infinite;
-  overflow: hidden;
+  padding: 24px 16px;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 /* ===== REGISTER CARD ===== */
 .login-page {
   width: 500px;
+  max-width: 100%;
   padding: 40px 30px;
   text-align: center;
   background: rgba(255,255,255,0.05);
@@ -125,7 +128,7 @@
   background: linear-gradient(90deg, #fff, #ccc, #ffdede);
   font-size: 16px;
   font-weight: bold;
-  color: #fff;
+  color: #1c2566;
   cursor: pointer;
   transition: all 0.3s ease;
 }
@@ -133,6 +136,39 @@
 .login-page button:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 12px rgba(255,255,255,0.3);
+}
+
+
+/* Keep autofilled fields looking like the rest of the glass inputs */
+.input-group input:-webkit-autofill,
+.input-group input:-webkit-autofill:hover,
+.input-group input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #fff;
+  box-shadow: 0 0 0 1000px rgba(28,37,102,0.85) inset;
+  caret-color: #fff;
+}
+
+.login-page button:disabled {
+  opacity: 0.7;
+  cursor: default;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ===== PHONES ===== */
+@media (max-width: 640px) {
+  .login-wrapper { align-items: flex-start; }
+  .login-page {
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 28px 18px;
+  }
+  .login-page form { grid-template-columns: 1fr; }
+  .input-group.full-width,
+  .login-page button { grid-column: span 1; }
+  .login-page h2 { font-size: 24px; margin-bottom: 22px; }
+  .input-group input { font-size: 16px; }
 }
 
 /* ===== ANIMATIONS ===== */

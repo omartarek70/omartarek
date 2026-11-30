@@ -1,0 +1,287 @@
+.navbar-light .navbar-nav .nav-link {
+    font-family: 'Roboto', sans-serif;
+    position: relative;
+    padding: 35px 15px;
+    color: black !important;
+    font-size: 15px;
+    font-weight: 400;
+    outline: none;
+    transition: .5s;
+}
+
+
+.text-icon {
+    color: #13367B;
+    font-size: 50px;
+}
+.text-icon:hover{
+    color: black;
+}
+.text-header {
+    color: #13367B;
+    font-size: 50px;
+}
+.text-header:hover{
+    color: black;
+}
+
+/* .text-header:hover{
+    transform: scale(1.05);
+    color: #13367B;
+}
+.text-icon:hover{
+    color: #13367B;
+} */
+
+.text-jor{
+    color: #13367B;
+}
+
+.text-jor:hover {
+    transform: scale(1.05);
+    color: #13367B;
+}
+
+.active {
+    background-color: #13367B;
+}
+
+.sticky-top.navbar-light .navbar-nav .nav-link {
+    padding: 20px 15px;
+    color: black !important;
+}
+
+.navbar-light .navbar-nav .nav-link:hover,
+.navbar-light .navbar-nav .nav-link.active {
+    color: black !important;
+}
+
+
+
+
+
+
+@media (min-width: 1200px) {
+    .navbar .nav-item .dropdown-menu {
+        display: block;
+        visibility: hidden;
+        top: 100%;
+        transform: rotateX(-75deg);
+        transform-origin: 0% 0%;
+        border: 0;
+        border-radius: 10px;
+        transition: .5s;
+        opacity: 0;
+    }
+}
+
+
+
+.navbar .nav-item:hover .dropdown-menu {
+    transform: rotateX(0deg);
+    visibility: visible;
+    background: black;
+    transition: .5s;
+    opacity: 1;
+}
+
+.bttnn {
+    color: white;
+    background-color: #13367B;
+}
+.bttnn:hover{
+    color: white;
+}
+
+@media (max-width: 991.98px) {
+    .sticky-top.navbar-light {
+        position: relative;
+        background: #13367B;
+    }
+
+    .navbar-light .navbar-brand h2 {
+        color: #13367B;
+    }
+
+    .navbar.navbar-expand-lg .navbar-toggler {
+        padding: 10px 20px;
+        border: 1px solid #13367B;
+        color: #13367B;
+    }
+
+    .navbar-light .navbar-collapse {
+        margin-top: 15px;
+        border-top: 1px solid #DDDDDD;
+    }
+
+    .navbar-light .navbar-nav .nav-link,
+    .sticky-top.navbar-light .navbar-nav .nav-link {
+        padding: 10px 0;
+        color: var(--bs-dark) !important;
+    }
+
+    .navbar-light .navbar-nav .nav-link:hover,
+    .navbar-light .navbar-nav .nav-link.active {
+        color: #13367B !important;
+    }
+
+    .navbar-light .navbar-brand img {
+        max-height: 45px;
+    }
+}
+
+@media (min-width: 992px) {
+    .navbar-light {
+        position: absolute;
+        width: 100%;
+        top: 0;
+        left: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, .1);
+        z-index: 999;
+    }
+
+    .sticky-top.navbar-light {
+        position: fixed;
+        background: black;
+    }
+
+    .navbar-light .navbar-nav .nav-link::before {
+        position: absolute;
+        content: "";
+        width: 100%;
+        height: 0;
+        bottom: -1px;
+        left: 0;
+        background: #13367B;
+        transition: .5s;
+        z-index: -1;
+    }
+
+    .navbar-light .navbar-nav .nav-link:hover::before,
+    .navbar-light .navbar-nav .nav-link.active::before {
+        height: calc(100% + 1px);
+        left: 1px;
+    }
+
+    .navbar-light .navbar-nav .nav-link.nav-contact::before {
+        display: none;
+    }
+}
+
+
+.navbar-light .navbar-nav .nav-link {
+    transition: all 0.3s ease-in-out;
+}
+
+.navbar-light .navbar-nav .nav-link:hover {
+    transform: translateY(-5px) scale(1.05);
+}
+
+
+.text-header, .text-icon {
+    transition: all 0.4s ease-in-out;
+}
+
+.text-header:hover, .text-icon:hover {
+    text-shadow: 0 0 8px #fff, 0 0 15px #13367B;
+    transform: scale(1.1);
+}
+
+
+.navbar-light .navbar-nav .nav-link::after {
+    content: "";
+    display: block;
+    height: 2px;
+    width: 0;
+    background: #13367B;
+    transition: width 0.3s;
+    margin-top: 5px;
+}
+
+.navbar-light .navbar-nav .nav-link:hover::after,
+.navbar-light .navbar-nav .nav-link.active::after {
+    width: 100%;
+}
+
+.bttnn {
+    transition: all 0.3s ease-in-out;
+}
+
+.bttnn:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+
+.navbar {
+    animation: slideDown 1s ease forwards;
+}
+
+@keyframes slideDown {
+    0% { transform: translateY(-100%); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+.text-header, .text-icon {
+    transition: all 0.4s ease-in-out;
+}
+
+
+.navbar-brand:hover .text-header {
+    color: black; 
+    transform: scale(1.1); 
+    text-shadow: 0 0 10px #FFD700;
+}
+
+.navbar-brand:hover .text-icon {
+    color: black; 
+    transform: rotate(10deg) scale(1.1); 
+    text-shadow: 0 0 10px #FFD700;
+}
+
+@media (max-width: 576px) {
+    .navbar-light .navbar-brand h2.text-header {
+        font-size: 1.1rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 72vw;
+    }
+}
+
+
+/* Active/tapped link: white text so it stays readable on the blue highlight */
+.navbar-light .navbar-nav .nav-link.active,
+.navbar-light .navbar-nav .nav-link.active:hover {
+    color: #fff !important;
+}
+@media (max-width: 991.98px) {
+    .navbar-light .navbar-nav .nav-link.active,
+    .navbar-light .navbar-nav .nav-link.active:hover {
+        color: #fff !important;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+}
+
+/* Touch / mobile: no movement on press or sticky hover; menu closes cleanly */
+@media (max-width: 991.98px), (hover: none) {
+    .navbar-light .navbar-nav .nav-link,
+    .navbar-light .navbar-nav .nav-link:hover,
+    .navbar-light .navbar-nav .nav-link:active,
+    .navbar-light .navbar-nav .nav-link:focus {
+        transform: none !important;
+        transition: none !important;
+    }
+    .navbar-light .navbar-nav .nav-link::after {
+        display: none;
+    }
+    .navbar-light .navbar-nav .nav-link:active,
+    .navbar-light .navbar-nav .nav-link:focus {
+        color: #fff !important;
+        background-color: #13367B;
+    }
+    .navbar-collapse.collapsing {
+        transition: none !important;
+    }
+}

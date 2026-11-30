@@ -34,17 +34,6 @@
                 </div>
             </div>
 
-            <!-- Card 3: Student Evaluation -->
-            <div class="card" style="width: 18rem;">
-                <img src="assets/images/43b69a274f2657dd2d5c22567a58c612.jpg" class="card-img-top"
-                    style="height:180px; object-fit:cover;" alt="Evaluation">
-                <div class="card-body">
-                    <h5 class="card-title">Student Evaluation</h5>
-                    <p class="card-text">Check your grades and progress.</p>
-                    <a (click)="show('evaluation')" style="cursor:pointer" class="btn btn-primary">View Evaluation</a>
-                </div>
-            </div>
-
             <!-- Card 4: Notes -->
             <div class="card" style="width: 18rem;">
                 <img src="assets/images/ced66ea3670c1768abbda8adea689ff2.jpg" class="card-img-top"
@@ -67,17 +56,6 @@
                 </div>
             </div>
 
-            <!-- Card 6: Assignments -->
-            <div class="card" style="width: 18rem;">
-                <img src="assets/images/gettyimages-1015381964-612x612.jpg" class="card-img-top"
-                    style="height:180px; object-fit:cover;" alt="Assignments">
-                <div class="card-body">
-                    <h5 class="card-title">Assignments</h5>
-                    <p class="card-text">View and submit your assignments.</p>
-                    <a (click)="show('assignments')" style="cursor:pointer" class="btn btn-primary">View Assignments</a>
-                </div>
-            </div>
-
         
     <div class="container pb-5" *ngIf="activeKind">
         <h3 class="text-center mb-4">{{ activeKind === 'video' ? 'Video Explanation' : (activeKind === 'questions' ? 'Questions' : (activeKind === 'notes' ? 'Notes' : (activeKind === 'exams' ? 'Exams' : (activeKind === 'evaluation' ? 'Student Evaluation' : 'Assignments')))) }}</h3>
@@ -91,7 +69,8 @@
                     <a *ngIf="l.url && !(activeKind === 'video' && isVideoUrl(l.url))" [href]="l.url" target="_blank" rel="noopener" class="btn btn-primary">Open</a>
                 </div>
             </div>
-            <p class="text-center" *ngIf="lessons.length === 0">No content here yet. Check back soon.</p>
+            <p class="text-center" *ngIf="lessons.length === 0 && !loadError">No content here yet. Check back soon.</p>
+            <p class="text-center" *ngIf="loadError">Could not load this content. <a (click)="show(activeKind!)" style="cursor:pointer;text-decoration:underline">Try again</a></p>
         </div>
     </div>
 </div>

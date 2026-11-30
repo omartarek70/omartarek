@@ -2,6 +2,7 @@ import { ensureSchema, json, readBody, sql } from './_lib/db.js';
 import { authUser } from './_lib/auth.js';
 
 const GRADES = ['first', 'second', 'third'];
+const PAYMENTS = ['visa', 'vodafone', 'instapay'];
 const STATUSES = ['pending', 'confirmed', 'completed', 'cancelled'];
 
 export default async function handler(req: any, res: any) {
@@ -34,6 +35,13 @@ export default async function handler(req: any, res: any) {
       const notes = String(body.notes || '').trim();
       const paymentMethod = String(body.paymentMethod || '').trim();
       if (!GRADES.includes(grade)) return json(res, 400, { error: 'Invalid grade' });
+      if (!subject) return json(res, 400, { error: 'Subject is required' });
+      if (!PAYMENTS.includes(paymentMethod)) return json(res, 400, { error: 'Choose a payment method (Visa, Vodafone Cash or Instapay)' });
+      const dup = await q`SELECT id FROM bookings
+        WHERE tenant_id = ${auth.tid} AND student_id = ${auth.uid} AND grade = ${grade}
+          AND status = 'pending' AND lower(subject) = ${subject.toLowerCase()}
+        LIMIT 1`;
+      if (dup.length > 0) return json(res, 409, { error: 'You already have a pending booking for this subject. Wait for your teacher to confirm it.' });
       const rows = await q`INSERT INTO bookings (tenant_id, student_id, grade, subject, notes, payment_method)
         VALUES (${auth.tid}, ${auth.uid}, ${grade}, ${subject}, ${notes}, ${paymentMethod})
         RETURNING id, grade, subject, notes, payment_method, status, created_at`;

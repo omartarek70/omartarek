@@ -137,13 +137,18 @@ app-dashboard-bookings, app-dashboard-students, app-dashboard-messages {
     .table-dark-soft tr:hover { background: transparent; }
     .table-dark-soft td {
         display: flex;
+        flex-wrap: wrap;
         justify-content: space-between;
         align-items: center;
-        gap: 16px;
+        gap: 2px 16px;
+        min-width: 0;
         padding: 6px 0;
         border-bottom: none;
         text-align: right;
+        overflow-wrap: anywhere;
+        word-break: break-word;
     }
+    .table-dark-soft td::before { flex: 0 0 auto; }
     .table-dark-soft td::before {
         content: attr(data-label);
         font-weight: 700;

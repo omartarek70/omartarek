@@ -1,0 +1,89 @@
+.year-content {
+  background-color: beige;
+  min-height: 70vh;
+  padding-top: 18px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  color: #13367b;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.page-heading {
+  font-size: 32px;
+  font-weight: 700;
+  color: #13367b;
+  margin: 0 0 4px;
+  text-align: center;
+}
+
+.page-sub {
+  text-align: center;
+  color: #475569;
+  margin-bottom: 26px;
+}
+
+.state {
+  text-align: center;
+  color: #334155;
+  padding: 18px 0;
+}
+
+.retry {
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.lesson-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+}
+
+.lesson-card {
+  width: 18rem;
+  max-width: 100%;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.lesson-card .card-body {
+  padding: 15px;
+  text-align: center;
+}
+
+.lesson-card video {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.lesson-card .card-title {
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.lesson-card .card-text {
+  font-size: 0.95rem;
+  margin-bottom: 15px;
+}
+
+@media (max-width: 640px) {
+  .page-heading {
+    font-size: 24px;
+  }
+  .lesson-card {
+    width: 100%;
+  }
+}

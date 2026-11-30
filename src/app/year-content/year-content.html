@@ -1,0 +1,29 @@
+<div class="year-content">
+  <div class="container py-4">
+    <a [routerLink]="backLink" class="back-link">
+      <i class="fas fa-arrow-left"></i> Back to {{ gradeTitle }}
+    </a>
+
+    <h2 class="page-heading">{{ kindTitle }}</h2>
+    <p class="page-sub">{{ gradeTitle }}</p>
+
+    <p class="state" *ngIf="loading"><i class="fas fa-circle-notch fa-spin"></i> Loading...</p>
+
+    <p class="state" *ngIf="!loading && loadError">
+      Could not load this content.
+      <a (click)="load()" class="retry">Try again</a>
+    </p>
+
+    <div class="lesson-grid" *ngIf="!loading && !loadError">
+      <div class="card lesson-card" *ngFor="let l of lessons; trackBy: trackById">
+        <div class="card-body">
+          <h5 class="card-title">{{ l.title }}</h5>
+          <p class="card-text" *ngIf="l.description">{{ l.description }}</p>
+          <video *ngIf="kind === 'video' && isVideoUrl(l.url)" controls playsinline [src]="l.url"></video>
+          <a *ngIf="l.url && !(kind === 'video' && isVideoUrl(l.url))" [href]="l.url" target="_blank" rel="noopener" class="btn btn-primary">Open</a>
+        </div>
+      </div>
+      <p class="state" *ngIf="lessons.length === 0">No content here yet. Check back soon.</p>
+    </div>
+  </div>
+</div>

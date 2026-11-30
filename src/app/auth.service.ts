@@ -22,15 +22,17 @@ export interface Tenant {
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   user$ = new BehaviorSubject<SessionUser | null>(null);
+  unread$ = new BehaviorSubject<number>(0);
   tenant$ = new BehaviorSubject<Tenant | null>(null);
   ready$ = new BehaviorSubject<boolean>(false);
 
   constructor(private http: HttpClient, private router: Router) {
     if (this.token) {
       this.http.get<{ user: SessionUser; tenant: Tenant }>('/api/me', this.authOpts()).subscribe({
-        next: (r) => {
+        next: (r: any) => {
           this.user$.next(r.user);
           this.tenant$.next(r.tenant);
+          this.unread$.next(Number(r?.unread) || 0);
           this.ready$.next(true);
         },
         error: (err) => {
@@ -153,6 +155,30 @@ export class AuthService {
 
   changePassword(currentPassword: string, newPassword: string): Observable<any> {
     return this.http.patch('/api/me', { currentPassword, newPassword }, this.authOpts());
+  }
+
+  get unreadCount(): number {
+    return this.unread$.value;
+  }
+
+  refreshUnread(): void {
+    if (!this.token) { this.unread$.next(0); return; }
+    this.http.get<any>('/api/me', this.authOpts()).subscribe({
+      next: (r: any) => this.unread$.next(Number(r?.unread) || 0),
+      error: () => {},
+    });
+  }
+
+  getNotifications(): Observable<any> {
+    return this.http.get('/api/me', { ...this.authOpts(), params: { notifications: 'list' } });
+  }
+
+  markRead(id: number): Observable<any> {
+    return this.http.post('/api/me', { action: 'read', id }, this.authOpts());
+  }
+
+  markAllRead(): Observable<any> {
+    return this.http.post('/api/me', { action: 'read-all' }, this.authOpts());
   }
 
   getMessages(): Observable<any> {

@@ -10,11 +10,12 @@ import { Tbook } from './tbook/tbook';
 import { Login } from './login/login';
 import { Register } from './register/register';
 import { Home } from './home/home';
-import { studentGuard, teacherGuard } from './auth-guard';
+import { authGuard, studentGuard, teacherGuard } from './auth-guard';
 import { RoleChoice } from './role-choice/role-choice';
 import { GetStarted } from './get-started/get-started';
 import { TenantPage } from './tenant-page/tenant-page';
 import { YearContent } from './year-content/year-content';
+import { Notifications } from './notifications/notifications';
 import { Dashboard } from './dashboard/dashboard';
 import { DashboardLessons } from './dashboard-lessons/dashboard-lessons';
 import { DashboardBookings } from './dashboard-bookings/dashboard-bookings';
@@ -35,6 +36,7 @@ export const routes: Routes = [
   { path: 'sbook', component: Sbook, canActivate: [studentGuard] },
   { path: 'tbook', component: Tbook, canActivate: [studentGuard] },
   { path: 'year/:grade/:kind', component: YearContent, canActivate: [studentGuard] },
+  { path: 'notifications', component: Notifications, canActivate: [authGuard] },
   { path: 'dashboard', component: Dashboard, canActivate: [teacherGuard] },
   { path: 'dashboard/lessons', component: DashboardLessons, canActivate: [teacherGuard] },
   { path: 'dashboard/bookings', component: DashboardBookings, canActivate: [teacherGuard] },

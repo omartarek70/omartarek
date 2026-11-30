@@ -132,12 +132,24 @@
 
 @media (min-width: 992px) {
     .navbar-light {
-        position: absolute;
+        position: relative;
         width: 100%;
-        top: 0;
-        left: 0;
-        border-bottom: 1px solid rgba(255, 255, 255, .1);
+        background: #ffffff;
+        border-bottom: 1px solid rgba(19, 54, 123, .12);
         z-index: 999;
+    }
+    .navbar-light .navbar-brand h2.text-header {
+        font-size: 32px;
+    }
+    .navbar-light .navbar-brand .text-icon {
+        font-size: 32px;
+    }
+    .navbar-light .navbar-nav .nav-link {
+        padding: 22px 15px;
+    }
+    .navbar-light .navbar-nav .nav-link.active {
+        color: #ffffff !important;
+        border-radius: 8px;
     }
 
     .sticky-top.navbar-light {

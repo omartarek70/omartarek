@@ -125,7 +125,15 @@ app-dashboard-bookings, app-dashboard-students, app-dashboard-messages {
     .table-dark-soft tbody,
     .table-dark-soft tr,
     .table-dark-soft td { display: block; width: 100%; }
-    .table-dark-soft tr { padding: 8px 0; }
+    .table-dark-soft tr {
+        padding: 10px 12px;
+        margin-bottom: 12px;
+        border: 1px solid var(--card-border);
+        border-radius: 12px;
+        background: #fff;
+    }
+    .table-dark-soft tbody { padding: 0; }
+    .table-dark-soft td { border-bottom: 0; padding: 6px 0; }
     .table-dark-soft tr:hover { background: transparent; }
     .table-dark-soft td {
         display: flex;

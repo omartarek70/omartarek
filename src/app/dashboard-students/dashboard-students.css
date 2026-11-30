@@ -2,3 +2,20 @@
   overflow-x: auto;
   padding: 8px 16px;
 }
+
+.reset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.reset-row input {
+  flex: 1 1 260px;
+  min-width: 200px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  background: transparent;
+  color: inherit;
+}

@@ -1,28 +1,53 @@
 <div class="page">
   <h1 class="page-title">Students</h1>
-  <p class="page-sub">Everyone who joined your platform.</p>
+  <p class="page-sub">Everyone who joined your platform. You can set a new password for a student who forgets theirs.</p>
 
   <div class="empty-state" *ngIf="loading"><i class="fas fa-circle-notch fa-spin"></i> Loading...</div>
 
-  <div class="card-panel table-wrap" *ngIf="!loading && students.length > 0">
+  <div class="empty-state card-panel" *ngIf="!loading && loadError">
+    <i class="fas fa-triangle-exclamation"></i>
+    <h3>Could not load your students</h3>
+    <p>Check your connection and try again.</p>
+    <button type="button" class="btn-ghost btn-sm" (click)="load()">Try again</button>
+  </div>
+
+  <div class="card-panel table-wrap" *ngIf="!loading && !loadError && students.length > 0">
     <table class="table-dark-soft">
       <thead>
-        <tr><th>#</th><th>Name</th><th>Username</th><th>Email</th><th>Bookings</th><th>Joined</th></tr>
+        <tr><th>#</th><th>Name</th><th>Username</th><th>Email</th><th>Bookings</th><th>Joined</th><th>Password</th></tr>
       </thead>
       <tbody>
-        <tr *ngFor="let s of students; let i = index; trackBy: trackById">
-          <td data-label="#">{{ i + 1 }}</td>
-          <td data-label="Name">{{ s.name }}</td>
-          <td data-label="Username">{{ s.username }}</td>
-          <td data-label="Email">{{ s.email }}</td>
-          <td data-label="Bookings">{{ s.bookings }}</td>
-          <td data-label="Joined">{{ s.created_at | date: 'mediumDate' }}</td>
-        </tr>
+        <ng-container *ngFor="let s of students; let i = index; trackBy: trackById">
+          <tr>
+            <td data-label="#">{{ i + 1 }}</td>
+            <td data-label="Name">{{ s.name }}</td>
+            <td data-label="Username">{{ s.username }}</td>
+            <td data-label="Email">{{ s.email }}</td>
+            <td data-label="Bookings">{{ s.bookings }}</td>
+            <td data-label="Joined">{{ s.created_at | date: 'mediumDate' }}</td>
+            <td data-label="Password">
+              <button type="button" class="btn-ghost btn-sm" *ngIf="resetId !== s.id" (click)="startReset(s)">Reset password</button>
+              <button type="button" class="btn-ghost btn-sm" *ngIf="resetId === s.id" (click)="cancelReset()">Close</button>
+            </td>
+          </tr>
+          <tr *ngIf="resetId === s.id">
+            <td colspan="7">
+              <div class="reset-row">
+                <input type="text" [(ngModel)]="newPassword" placeholder="New password for {{ s.username }} (6+ characters)" />
+                <button type="button" class="btn-ghost btn-sm" (click)="saveReset(s)" [disabled]="saving">
+                  {{ saving ? 'Saving...' : 'Save password' }}
+                </button>
+                <small class="text-danger" *ngIf="resetError">{{ resetError }}</small>
+                <small class="text-success" *ngIf="resetMsg">{{ resetMsg }}</small>
+              </div>
+            </td>
+          </tr>
+        </ng-container>
       </tbody>
     </table>
   </div>
 
-  <div class="empty-state card-panel" *ngIf="!loading && students.length === 0">
+  <div class="empty-state card-panel" *ngIf="!loading && !loadError && students.length === 0">
     <i class="fas fa-user-graduate"></i>
     <h3>No students yet</h3>
     <p>Share your page link with your students so they can join.</p>

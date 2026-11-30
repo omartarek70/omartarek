@@ -126,4 +126,6 @@
   .footer-section button { width: 50%; }
 }
 
-.footer-section p a { color: inherit; text-decoration: underline; }
+.footer-section p a { color: #ffffff; text-decoration: underline; }
+
+.footer-section p a:hover { color: #38bdf8; }

@@ -59,10 +59,30 @@ export async function ensureSchema() {
     body TEXT NOT NULL,
     created_at TIMESTAMPTZ DEFAULT now()
   )`;
+  await q`CREATE TABLE IF NOT EXISTS notifications (
+    id SERIAL PRIMARY KEY,
+    tenant_id INT NOT NULL REFERENCES tenants(id) ON DELETE CASCADE,
+    user_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    title TEXT NOT NULL,
+    body TEXT DEFAULT '',
+    link TEXT DEFAULT '',
+    read_at TIMESTAMPTZ,
+    created_at TIMESTAMPTZ DEFAULT now()
+  )`;
   await q`ALTER TABLE tenants ADD COLUMN IF NOT EXISTS contact_email TEXT DEFAULT ''`;
   await q`ALTER TABLE tenants ADD COLUMN IF NOT EXISTS contact_phone TEXT DEFAULT ''`;
   await q`ALTER TABLE tenants ADD COLUMN IF NOT EXISTS contact_address TEXT DEFAULT ''`;
   initialized = true;
+}
+
+// Notifications must never break the action that produced them.
+export async function notify(q: any, tenantId: number, userId: number, title: string, body: string, link: string) {
+  try {
+    await q`INSERT INTO notifications (tenant_id, user_id, title, body, link)
+      VALUES (${tenantId}, ${userId}, ${title}, ${body}, ${link})`;
+  } catch {
+    /* ignore */
+  }
 }
 
 export function json(res: any, status: number, body: any) {

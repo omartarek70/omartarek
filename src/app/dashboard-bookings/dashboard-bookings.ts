@@ -41,6 +41,11 @@ export class DashboardBookings implements OnInit {
     return this.bookings.filter((b) => b.status === this.filter);
   }
 
+  paymentLabel(value: string): string {
+    const labels: Record<string, string> = { visa: 'Visa', vodafone: 'Vodafone Cash', instapay: 'Instapay' };
+    return labels[value] || value || '-';
+  }
+
   gradeLabel(key: string): string {
     return GRADE_LABELS[key] || key;
   }

@@ -17,6 +17,8 @@ export class GetStarted {
     name: new FormControl('', [Validators.required, Validators.minLength(2)]),
     email: new FormControl('', [Validators.required, Validators.email]),
     username: new FormControl('', [Validators.required, Validators.minLength(3)]),
+    phone: new FormControl(''),
+    address: new FormControl(''),
     password: new FormControl('', [Validators.required, Validators.minLength(6)]),
   });
 

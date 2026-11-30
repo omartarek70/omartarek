@@ -16,6 +16,18 @@
     <a [routerLink]="['/t', auth.tenant?.slug]" class="btn-ghost btn-sm">Open <i class="fas fa-arrow-up-right-from-square"></i></a>
   </div>
 
+  <div class="card-panel contact-box">
+    <h3>Contact details</h3>
+    <p>Shown in the footer for you and your students.</p>
+    <div class="contact-row">
+      <input type="email" [(ngModel)]="contact.email" placeholder="Email" />
+      <input type="text" [(ngModel)]="contact.phone" placeholder="Phone" />
+      <input type="text" [(ngModel)]="contact.address" placeholder="Address" />
+      <button type="button" class="btn-ghost btn-sm" (click)="saveContact()">Save</button>
+    </div>
+    <small *ngIf="contactMsg">{{ contactMsg }}</small>
+  </div>
+
   <div class="stat-grid" *ngIf="!loading">
     <div class="stat-card card-panel">
       <i class="fas fa-user-graduate"></i>

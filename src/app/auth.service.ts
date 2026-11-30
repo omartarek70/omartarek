@@ -147,6 +147,14 @@ export class AuthService {
     return this.http.get('/api/students', this.authOpts());
   }
 
+  resetStudentPassword(id: number, password: string): Observable<any> {
+    return this.http.patch('/api/students', { id, password }, this.authOpts());
+  }
+
+  changePassword(currentPassword: string, newPassword: string): Observable<any> {
+    return this.http.patch('/api/me', { currentPassword, newPassword }, this.authOpts());
+  }
+
   getMessages(): Observable<any> {
     return this.http.get('/api/contact', this.authOpts());
   }

@@ -1,4 +1,4 @@
-import { ensureSchema, json, readBody, sql } from './_lib/db.js';
+import { ensureSchema, json, notify, readBody, sql } from './_lib/db.js';
 import { authUser } from './_lib/auth.js';
 import { del } from '@vercel/blob';
 
@@ -43,6 +43,12 @@ export default async function handler(req: any, res: any) {
       const rows = await q`INSERT INTO lessons (tenant_id, grade, kind, title, description, url)
         VALUES (${auth.tid}, ${grade}, ${kind}, ${title}, ${description}, ${url})
         RETURNING id, grade, kind, title, description, url, created_at`;
+      const kindLabel: any = { video: 'video lesson', questions: 'questions', notes: 'notes', exams: 'exam' };
+      const students = await q`SELECT id FROM users WHERE tenant_id = ${auth.tid} AND role = 'student'`;
+      for (const st of students) {
+        await notify(q, auth.tid, st.id, 'New ' + (kindLabel[kind] || 'lesson') + ' added',
+          `${title} - ${grade} secondary`, `/year/${grade}/${kind}`);
+      }
       return json(res, 200, { lesson: rows[0] });
     }
 

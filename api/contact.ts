@@ -1,4 +1,4 @@
-import { ensureSchema, json, readBody, sql } from './_lib/db.js';
+import { ensureSchema, json, notify, readBody, sql } from './_lib/db.js';
 import { authUser } from './_lib/auth.js';
 
 export default async function handler(req: any, res: any) {
@@ -24,6 +24,10 @@ export default async function handler(req: any, res: any) {
       const tenants = await q`SELECT id FROM tenants WHERE slug = ${slug}`;
       if (tenants.length === 0) return json(res, 404, { error: 'Platform not found' });
       await q`INSERT INTO messages (tenant_id, name, email, body) VALUES (${tenants[0].id}, ${name}, ${email}, ${message})`;
+      const teachers = await q`SELECT id FROM users WHERE tenant_id = ${tenants[0].id} AND role = 'teacher'`;
+      for (const t of teachers) {
+        await notify(q, tenants[0].id, t.id, 'New message from ' + name, message.slice(0, 120), '/dashboard/messages');
+      }
       return json(res, 200, { ok: true });
     }
 

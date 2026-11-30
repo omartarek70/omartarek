@@ -1,4 +1,4 @@
-import { ensureSchema, json, readBody, sql } from './_lib/db.js';
+import { ensureSchema, json, notify, readBody, sql } from './_lib/db.js';
 import { authUser } from './_lib/auth.js';
 
 const GRADES = ['first', 'second', 'third'];
@@ -45,6 +45,11 @@ export default async function handler(req: any, res: any) {
       const rows = await q`INSERT INTO bookings (tenant_id, student_id, grade, subject, notes, payment_method)
         VALUES (${auth.tid}, ${auth.uid}, ${grade}, ${subject}, ${notes}, ${paymentMethod})
         RETURNING id, grade, subject, notes, payment_method, status, created_at`;
+      const teachers = await q`SELECT id FROM users WHERE tenant_id = ${auth.tid} AND role = 'teacher'`;
+      for (const t of teachers) {
+        await notify(q, auth.tid, t.id, 'New booking request',
+          `${subject} (${grade} secondary) - ${paymentMethod}`, '/dashboard/bookings');
+      }
       return json(res, 200, { booking: rows[0] });
     }
 
@@ -55,8 +60,20 @@ export default async function handler(req: any, res: any) {
       if (!id || !STATUSES.includes(status)) return json(res, 400, { error: 'Invalid request' });
       if (auth.role === 'teacher') {
         const rows = await q`UPDATE bookings SET status = ${status}
-          WHERE id = ${id} AND tenant_id = ${auth.tid} RETURNING id, status`;
+          WHERE id = ${id} AND tenant_id = ${auth.tid} RETURNING id, status, student_id, subject, grade`;
         if (rows.length === 0) return json(res, 404, { error: 'Booking not found' });
+        const b: any = rows[0];
+        const label: any = {
+          confirmed: 'Your booking is confirmed',
+          completed: 'Your lesson is marked completed',
+          cancelled: 'Your booking was cancelled',
+          pending: 'Your booking is pending again',
+        };
+        if (label[status] && b.student_id) {
+          const bookPage = b.grade === 'second' ? '/sbook' : b.grade === 'third' ? '/tbook' : '/fbook';
+          await notify(q, auth.tid, b.student_id, label[status],
+            `${b.subject || 'Booking'} (${b.grade} secondary)`, bookPage);
+        }
         return json(res, 200, { booking: rows[0] });
       }
       // students may only cancel their own pending booking

@@ -44,14 +44,14 @@
       <input id="url" class="form-control" formControlName="url" placeholder="https://... (YouTube, Drive, form)">
 
       <div class="progress-wrap" *ngIf="uploading">
-        <div class="progress-bar" [style.width.%]="uploadProgress"></div>
-        <span>{{ uploadProgress }}%</span>
+        <div class="progress-bar" style="width:100%"></div>
+        <span>Uploading, keep this page open...</span>
       </div>
 
       <div class="alert-soft mt-3" *ngIf="serverError">{{ serverError }}</div>
 
       <button class="btn-accent mt-4 w-100" type="submit" [disabled]="submitting">
-        {{ uploading ? 'Uploading ' + uploadProgress + '%...' : (submitting ? 'Adding...' : 'Add') }}
+        {{ uploading ? 'Uploading...' : (submitting ? 'Adding...' : 'Add') }}
       </button>
     </form>
 

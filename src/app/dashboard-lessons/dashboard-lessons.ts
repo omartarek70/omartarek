@@ -80,9 +80,6 @@ export class DashboardLessons implements OnInit {
       handleUploadUrl: '/api/blob-upload',
       headers: { Authorization: `Bearer ${this.auth.token}` },
       multipart: file.size > 5 * 1024 * 1024,
-      onUploadProgress: (e) => {
-        this.uploadProgress = Math.round(e.percentage);
-      },
     });
     this.uploading = false;
     return blob.url;

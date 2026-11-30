@@ -285,3 +285,13 @@
         transition: none !important;
     }
 }
+
+/* Long platform names: keep the brand on one line and inside the bar */
+.navbar-brand { max-width: 75%; }
+.navbar-brand .text-header {
+    font-size: clamp(1.1rem, 4vw, 50px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.navbar-brand .text-icon { font-size: clamp(1.4rem, 4vw, 50px); }

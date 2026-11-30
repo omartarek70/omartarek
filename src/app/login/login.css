@@ -9,18 +9,22 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
-  width: 100vw;
+  min-height: 100vh;
+  width: 100%;
  background-image: url(../../assets/images/gettyimages-1015381964-612x612.jpg);
   /* background: linear-gradient(-45deg, #0b0f3f, #1c2566, #4c2b9f, #8d34ce); */
-  background-size: 100%;
+  background-size: cover;
+  background-position: center;
   animation: gradientMove 12s ease infinite;
-  overflow: hidden;
+  padding: 24px 16px;
+  overflow-x: hidden;
+  overflow-y: auto;
 
 }
 
 .login-page {
   width: 360px;
+  max-width: 100%;
   padding: 50px 40px;
   text-align: center;
   background: rgba(255,255,255,0.05);
@@ -153,6 +157,30 @@
   transform: translateY(-3px);
 }
 
+
+
+/* Keep autofilled fields looking like the rest of the glass inputs */
+.input-group input:-webkit-autofill,
+.input-group input:-webkit-autofill:hover,
+.input-group input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #fff;
+  box-shadow: 0 0 0 1000px rgba(28,37,102,0.85) inset;
+  caret-color: #fff;
+}
+
+/* ===== PHONES ===== */
+@media (max-width: 640px) {
+  .login-wrapper { align-items: flex-start; }
+  .login-page {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 32px 20px;
+  }
+  .login-page h2 { font-size: 26px; margin-bottom: 24px; }
+  .input-group input { font-size: 16px; }
+  .login-page button { margin-top: 18px; }
+}
 
 @keyframes gradientMove {
   0% {background-position: 0% 50%;}
